@@ -753,12 +753,10 @@ td.cbcell, th.cbcell { padding-right: 0; width: 44px; }
   background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle);
   border-radius: var(--radius-xl); box-shadow: var(--shadow-card);
 }
-.hero-main { padding: 16px; }
 .ctrl { padding: 16px; }
 .cashgrid { gap: 12px; }
 .cashcol { padding: 12px; }
 #netFoot .cashnet { background: none; padding: 0; border-radius: 0; }
-.cc-foot .splitnote { margin: 0; padding: 0; border-top: 0; }
 
 /* Floating Content Container (Figma Content Style=Floating): gray shell, header
    without divider, body = white card inset 2px with radius 12. Used for the
@@ -847,3 +845,360 @@ td.cbcell, th.cbcell { padding-right: 0; width: 44px; }
 /* year tiles carry "12 periode" on the second line: keep it on one line */
 .pick-grid--years .pcell { padding: 0 4px; }
 .pcell .sub, .pcell .l { white-space: nowrap; }
+
+/* ══════════ Floating Content Container for the two hero cards ══════════
+   Gray shell with the title as its header, body = white card inset 2px (radius 12).
+   Same construction as MASUK / KELUAR; the parent body is white so the shells read. */
+.hero-main, .ctrl { padding: 0; overflow: hidden; background: var(--color-container-secondary); }
+.fhead { padding: 12px 12px 8px; font-weight: var(--font-weight-medium); line-height: 19.2px; letter-spacing: -0.13px; color: var(--color-text-secondary); }
+.fbody { margin: 0 2px 2px; padding: 16px; border-radius: var(--radius-xl); background: var(--color-container-primary); }
+.hero-main { display: flex; flex-direction: column; }
+.fbody .hero-value { margin-top: 0; }
+
+/* Badge md (Figma: 13/19.2, 3px 8px) for the period check; the value and its verdict share one row */
+.badge-md { padding: 3px 8px; font-size: var(--text-body-small); line-height: var(--line-height-13); gap: 4px; }
+.badge-md svg { width: 12px; height: 12px; }
+.ctrl-val.withbadge { display: inline-flex; align-items: center; gap: 8px; }
+
+
+/* ══════════ Distribusi Tri-Partit: Floating Content Container (header · body · footer) ══════════
+   Header = IconTile + title + badge. Body = two zones: the headline with its volume (left), the split (right).
+   Footer = the self-lab Callout. Both floating headers share one height so the two shells line up. */
+.hero-main { container-type: inline-size; }
+.hero-main .fbody { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.fhead { display: flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; }
+.fhead--title { color: var(--color-text-primary); }
+.fhead-t { font-size: var(--text-body-default); line-height: var(--line-height-20); font-weight: var(--font-weight-medium); letter-spacing: -0.16px; color: var(--color-text-primary); }
+
+.hero-split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 16px 28px; align-items: center; }
+.hero-fig { min-width: 0; }
+.hero-fig .hero-label { margin-bottom: 4px; }
+.hero-fig .hero-value { margin-top: 0; }
+
+.hero-parts { min-width: 0; }
+.hero-parts .splitbar { height: 12px; margin-top: 0; gap: 2px; border-radius: 9999px; }
+.hero-parts .splitbar > div { border-radius: 0; }
+.hero-parts .splitbar > div:first-child { border-radius: 9999px 0 0 9999px; }
+.hero-parts .splitbar > div:last-child { border-radius: 0 9999px 9999px 0; }
+.splitrows { margin-top: 12px; }
+.srow { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 128px; align-items: center; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--color-stroke-subtle); }
+.srow:last-child { border-bottom: 0; padding-bottom: 0; }
+.srow .sw { width: 10px; height: 10px; border-radius: 3px; }
+.srow .sn { color: var(--color-text-secondary); }
+.srow .sp { color: var(--color-text-tertiary); text-align: right; }
+.srow .sv { text-align: right; font-size: var(--text-body-default); line-height: var(--line-height-20); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+@container (max-width: 560px) { .hero-split { grid-template-columns: minmax(0, 1fr); } }
+
+.ffoot { padding: 8px 12px 12px; }
+.ffoot .callout { background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle); }
+
+/* Meta Badge, Appearance=Info Pill (mirrored; no code component exists yet): tinted zone with icon + label, white value chip inside it. */
+.volpills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.mpill { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9999px; background: var(--color-status-brand-bg); box-shadow: inset 0 0 0 1px var(--color-brand-primary-ghost-focus); }
+.mpill .ml { display: inline-flex; align-items: center; gap: 5px; padding: 0 6px 0 9px; font-size: var(--text-body-small); line-height: var(--line-height-13); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.mpill .ml svg { width: 14px; height: 14px; color: var(--color-brand-primary); }
+.mpill .mv { padding: 3px 9px; border-radius: 9999px; background: var(--color-container-primary); font-size: var(--text-body-small); line-height: var(--line-height-13); font-weight: var(--font-weight-regular); color: var(--color-text-primary); }
+
+/* headline figure uses the brand text colour (Causa: navy) */
+.hero-fig .hero-value { color: var(--color-text-brand-primary); }
+
+/* Callout inside a gray container footer: white surface so it reads against the shell (same as .ffoot) */
+.cc-foot .callout { background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle); }
+.cc-foot .callout.info > svg { background: var(--color-text-secondary); }
+
+/* the net is the point of this callout: the figure gets the heading face, sub-section size, brand text colour */
+.callout .net-val { font-family: var(--font-family-heading); font-weight: var(--font-weight-bold); font-size: var(--text-heading-sub-section); line-height: var(--line-height-25); color: var(--color-text-brand-primary); margin: 2px 0 4px; }
+
+/* ══════════ Arus Kas column headers: IconTile + title, like the other floating headers; bodies stretch to equal height ══════════
+   Header Content Slot is free-form in Content Container, so an IconTile belongs there (Distribusi Tri-Partit does the same).
+   Without flex:1 the shorter column showed its gray shell under the white body, which read like a footer. */
+.itile-subtle-primary { background: var(--color-brand-primary-ghost-focus); color: var(--color-text-brand-primary); }
+.itile-subtle-secondary { background: var(--color-brand-secondary-ghost-focus); color: var(--color-text-brand-secondary); }
+.cashcol-head { gap: 8px; min-height: 44px; box-sizing: border-box; padding: 8px 12px; }
+.cashcol-head .itile svg { width: 14px; height: 14px; }
+.cashcol-t { font-size: var(--text-body-default); line-height: var(--line-height-20); font-weight: var(--font-weight-medium); letter-spacing: -0.16px; color: var(--color-text-primary); }
+.cashbody { flex: 1; }
+
+/* Header sat 16px too tall: .cashcol is a flex column with gap 16 (from the old non-floating column), so the gap fell between header and body.
+   The shell also takes the direction's tint: Masuk = brand primary, Keluar = brand secondary (the tint tokens are translucent, the parent body is white). */
+.cashcol { gap: 0; }
+.cashcol--in  { background: var(--color-brand-primary-ghost-hover); }
+.cashcol--out { background: var(--color-brand-secondary-ghost-hover); }
+
+/* Kontrol Periode header at the same size as the other floating headers (Distribusi, Masuk, Keluar): 16px medium */
+.ctrl .fhead { font-size: var(--text-body-default); line-height: var(--line-height-20); letter-spacing: -0.16px; color: var(--color-text-primary); }
+
+/* ══════════════════ Detail page (Figma: Finance Hub / Detail) ══════════════════
+   One white container (Big Container) holds a header card, the summary cards
+   and the transaction list. Cards are floating: gray frame, white inner body. */
+.dt-big {
+  display: flex; flex-direction: column; gap: 12px; padding: 12px; min-width: 0;
+  border-radius: var(--radius-xl); border: 1px solid var(--color-stroke-subtle);
+  background: var(--color-container-primary); box-shadow: var(--shadow-card);
+}
+.dt-big #panelSlot { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dt-big #tableSlot { padding: 0; }
+
+.dt-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: visible;
+  border-radius: var(--radius-xl); border: 1px solid var(--color-stroke-subtle);
+  background: var(--color-container-secondary); box-shadow: var(--shadow-card);
+}
+.dt-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 10px 12px; }
+.dt-card-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dt-card-title { font-size: var(--text-body-default); line-height: var(--line-height-20); font-weight: var(--font-weight-medium); letter-spacing: -0.16px; color: var(--color-text-primary); }
+.dt-card-body {
+  margin: 0 4px 4px; padding: 12px; border-radius: var(--radius-lg);
+  background: var(--color-container-primary); box-shadow: var(--shadow-card);
+}
+.dt-bm { padding: 3px 8px; font-size: var(--text-body-small); line-height: var(--line-height-13); }
+
+/* header card: identity + actions on the white body, description + badges below */
+.dt-head .dt-hbody { margin-top: 4px; }
+.dt-trow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dt-trow .panel-title { margin: 0; min-width: 0; }
+.dt-acts { margin-left: auto; flex-wrap: nowrap; }
+.dt-hfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 12px 10px; }
+.dt-desc { color: var(--color-text-tertiary); min-width: 0; }
+.dt-badges { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.itile-lg { width: 36px; height: 36px; }
+.itile-lg svg { width: 18px; height: 18px; }
+.itile-solid-secondary { background: var(--color-brand-secondary); color: var(--color-text-on-primary); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+.ddmenu a {
+  display: flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
+  font-size: var(--text-body-small); line-height: var(--line-height-13); color: var(--color-text-secondary);
+  padding: 8px 12px; border-radius: var(--radius-md); white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.ddmenu a:hover { background: var(--color-container-tertiary); color: var(--color-text-primary); }
+.ddmenu a svg, .ddmenu button svg { width: 14px; height: 14px; flex-shrink: 0; }
+.ddmenu button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Nilai sebelum PPN: value + volume, then bar/brackets beside the legend */
+.dt-figure { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dt-vols { display: flex; gap: 8px; flex-wrap: wrap; }
+.vgrp {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; border-radius: 9999px;
+  background: var(--color-container-secondary); font-size: var(--text-caption-badge); line-height: var(--line-height-10);
+}
+.vgrp .vl { padding: 2px 8px; border-radius: 9999px; background: var(--color-brand-primary); color: var(--color-text-on-primary); font-weight: var(--font-weight-medium); }
+.vgrp .vn { color: var(--color-text-secondary); }
+.dt-dist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 16px; align-items: start; }
+.dt-bar { display: flex; height: 12px; border-radius: var(--radius-sm); overflow: hidden; }
+.dt-bar > div { min-width: 0; }
+.dt-bar > div + div { box-shadow: inset 2px 0 0 var(--color-container-primary); }
+.dt-bar > div.dim { opacity: 0.35; }
+.dt-legend { display: flex; flex-direction: column; }
+.dt-lrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-stroke-subtle); }
+.dt-lrow:first-child { border-top: 0; padding-top: 0; }
+.dt-lrow:last-child { padding-bottom: 0; }
+.dt-lrow .sw { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.dt-lrow .kt { flex: 1; min-width: 0; color: var(--color-text-secondary); }
+.dt-lrow .kp { color: var(--color-text-tertiary); }
+.dt-lrow .kv { min-width: 110px; text-align: right; font-weight: var(--font-weight-bold); color: var(--color-text-primary); }
+
+/* settlement cards: one per leg, side by side */
+.dt-settle { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; }
+
+/* the table is a card inside the container, so its footer note is too */
+.dt-big .tbl-wrap { margin: 0; }
+.tbl-callout-foot { padding: 12px; }
+@media (max-width: 900px) { .dt-dist { grid-template-columns: minmax(0, 1fr); } .dt-acts { margin-left: 0; } }
+.dt-settle { align-items: stretch; }
+.dt-settle .dt-card-body { flex: 1; }
+.dt-trow .panel-title { font-size: var(--text-body-large); line-height: var(--line-height-20); }
+.dt-doc { margin-top: 6px; }
+.dt-doc .hlrow { margin-top: 0; }
+
+/* ══════════════════ Dashboard (Figma: Finance Hub tabs) ══════════════════
+   Tabs / contained: a gray strip, the active tab a white pill, a glyph and a
+   count on each. The grouping toggle and the volume badges share one row below. */
+.schemebar { border-bottom: 0; padding: 4px; border-radius: var(--radius-xl); background: var(--color-container-secondary); border: 1px solid var(--color-stroke-subtle); }
+.schemetabs { gap: 4px; }
+.stab { height: 36px; padding: 0 12px; border-radius: var(--radius-lg); }
+.stab svg { width: 16px; height: 16px; flex-shrink: 0; }
+.stab.active { background: var(--color-container-primary); color: var(--color-text-primary); box-shadow: var(--shadow-card); }
+.stab.active svg { color: var(--color-brand-primary); }
+.stab.active .cnt { background: var(--color-brand-primary); color: var(--color-text-on-primary); }
+.grouprow { align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.grouprow .gl, .grouprow .gr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.grouprow .seglabel, .grouprow .segmented { margin-bottom: 0; }
+.grouprow .volsub { color: var(--color-text-tertiary); margin-left: 4px; }
+@media (min-width: 900px) { .statstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tbl-toolbar .tl .itile { margin-right: 0; }
+.tbl-toolbar .tl { gap: 8px; }
+.stab .cnt { background: var(--color-container-primary); }
+
+/* ══════════ Dashboard container + period select (Figma: Ringkasan) ══════════ */
+#finBig .gut { padding-left: 0; padding-right: 0; }
+#finBig #overviewSlot { gap: 12px; }
+#finBig .schemebar { border: 0; }
+.periodbar .stepper { min-width: 177px; padding: 0; background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle); box-shadow: var(--shadow-card); }
+.periodbar .stepper #prevM, .periodbar .stepper #nextM { display: none; }
+.periodbar .stepper .label {
+  width: 100%; height: 34px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+  text-align: left; font-weight: var(--font-weight-regular); color: var(--color-text-secondary);
+}
+.periodbar .stepper .label::after {
+  content: ''; width: 16px; height: 16px; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.periodbar .yearbtn { background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle); box-shadow: var(--shadow-card); min-width: 177px; font-weight: var(--font-weight-regular); color: var(--color-text-secondary); }
+
+/* Figma tables: the documented column is plain, not washed; the pager reads
+   "Showing page n of N · Rows per page". */
+.t2 td.doccol, .t2 th.doccol { background-image: none; }
+.t2 td.doccol { font-weight: var(--font-weight-regular); }
+.pag-sep { width: 1px; height: 20px; margin: 0 4px; background: var(--color-stroke-subtle); }
+
+/* Tabs / Filled (Figma): selected = brand-subtle fill with brand label and a solid count;
+   unselected = gray label and a subtle count. Glyphs are the filled FA set. */
+.stab svg { fill: currentColor; stroke: none; color: var(--color-text-secondary); }
+.stab.active { background: var(--color-status-brand-bg); color: var(--color-brand-primary); box-shadow: none; }
+.stab.active svg { color: var(--color-brand-primary); }
+.stab .cnt { background: var(--color-status-brand-bg); color: var(--color-brand-primary); }
+.stab.active .cnt { background: var(--color-brand-primary); color: var(--color-text-on-primary); }
+
+/* ══════════════════ Motion (helix-component-motion) ══════════════════
+   Content enters with a short rise + fade (decelerate, base); bars reveal
+   left to right (standard, slow). Durations and easings are the --motion-*
+   tokens, never literals. */
+@keyframes fin-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fin-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.fin-enter { animation: fin-rise var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+#statsSlot.fin-enter  { animation-delay: calc(var(--motion-duration-fast) / 4); }
+#tablesSlot.fin-enter { animation-delay: calc(var(--motion-duration-fast) / 2); }
+.bar > i, .prog-track > i, .minibar > i, .splitbar, .dt-bar, .hlbrk {
+  animation: fin-reveal var(--motion-duration-slow) var(--motion-easing-standard) both;
+  animation-delay: calc(var(--motion-duration-fast) / 2);
+}
+/* detail page: the cards rise in one after another */
+.dt-big #panelSlot > * { animation: fin-rise var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+.dt-big #panelSlot > :nth-child(2) { animation-delay: calc(var(--motion-duration-fast) / 4); }
+.dt-big #panelSlot > :nth-child(3) { animation-delay: calc(var(--motion-duration-fast) / 2); }
+.dt-big #panelSlot > :nth-child(4) { animation-delay: calc(var(--motion-duration-fast) * 3 / 4); }
+.stab svg, .stab .cnt { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .fin-enter, .bar > i, .prog-track > i, .minibar > i, .splitbar, .dt-bar, .hlbrk, .dt-big #panelSlot > * { animation: none; }
+}
+
+/* Badge Group (Figma, md/brand): 28 high, 4/12/4/4 padding, gap 8, #ECEDF0 track;
+   the label is a solid brand Badge sm (20 high, 2/8, icon 10, 10px) and the count
+   is plain 10px brand text. Used by the Ringkasan hero, the tab volume row and Detail. */
+.volpills { gap: 8px; }
+.mpill, .vgrp {
+  display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 4px 12px 4px 4px; box-sizing: border-box;
+  border-radius: 9999px; background: var(--color-status-brand-bg); box-shadow: none;
+}
+.mpill .ml, .vgrp .vl {
+  display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 2px 8px; box-sizing: border-box;
+  border-radius: 9999px; background: var(--color-brand-primary); color: var(--color-text-on-primary);
+  font-size: var(--text-caption-badge); line-height: var(--line-height-10); font-weight: var(--font-weight-regular);
+}
+.mpill .ml svg { width: 10px; height: 10px; flex-shrink: 0; color: currentColor; }
+.mpill .mv, .vgrp .vn {
+  padding: 0; background: none; border-radius: 0;
+  font-size: var(--text-caption-badge); line-height: var(--line-height-10); font-weight: var(--font-weight-regular);
+  color: var(--color-brand-primary);
+}
+
+/* ══════════ Sheet (Figma: Sheet / Side=Right, 384 wide) ══════════ */
+.drawer { width: 384px; }
+.drawer-head .ht { font-family: var(--font-family-body); font-weight: var(--font-weight-medium); font-size: var(--text-body-default); line-height: var(--line-height-20); letter-spacing: -0.16px; color: var(--color-text-primary); }
+.drawer-head .hs { color: var(--color-text-secondary); margin-top: 0; }
+.drawer-body { padding: 12px; }
+.kv dt { color: var(--color-text-primary); }
+.docbox { background: var(--color-container-primary); }
+/* switching Per Tes / Per Order: only the list below the toolbar re-enters */
+.tbl-swap { animation: fin-rise var(--motion-duration-base) var(--motion-easing-decelerate) both; }
+@media (prefers-reduced-motion: reduce) { .tbl-swap { animation: none; } }
+
+/* Pagination (Figma): white bordered icon buttons, the current page solid brand;
+   "Showing page [n] of N · Rows per page [n]" on the left, no results count. */
+.pag-btn {
+  border: 1px solid var(--color-stroke-subtle); background: var(--color-container-primary);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 4px 4px color-mix(in srgb, #000 5%, transparent);
+  color: var(--color-text-tertiary);
+}
+.pag-btn:hover:not(:disabled) { background: var(--color-container-tertiary); color: var(--color-text-primary); }
+.pag-btn.active { background: var(--color-brand-primary); border-color: var(--color-brand-primary-pressed); color: var(--color-text-on-primary); font-weight: var(--font-weight-regular); }
+.pag-btn.active:hover:not(:disabled) { background: var(--color-brand-primary-hover); color: var(--color-text-on-primary); }
+.pag-btn:disabled { box-shadow: none; }
+.pag-r { gap: 8px; }
+.pag-sel { color: var(--color-text-primary); box-shadow: var(--shadow-ctl); }
+
+/* ══════════ Select (custom dropdown; replaces the browser <select>) ══════════ */
+.fsel { position: relative; display: inline-flex; }
+.fsel-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 64px; height: 36px; padding: 0 8px 0 12px;
+  border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-lg); background: var(--color-container-primary);
+  box-shadow: var(--shadow-ctl); cursor: pointer; color: var(--color-text-primary);
+  font-family: var(--font-family-body); font-size: var(--text-body-small); line-height: var(--line-height-13);
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.fsel-btn:hover { background: var(--color-container-tertiary); }
+.fsel-chev { width: 14px; height: 14px; flex-shrink: 0; color: var(--color-text-tertiary); transition: transform var(--t-fast) var(--ease); }
+.fsel.open .fsel-chev { transform: rotate(180deg); }
+.fsel.open .fsel-btn { border-color: var(--color-brand-primary); }
+.fsel-menu {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; min-width: 100%; max-height: 220px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px; padding: 4px;
+  background: var(--color-container-primary); border: 1px solid var(--color-stroke-subtle); border-radius: var(--radius-xl); box-shadow: var(--shadow-card);
+  opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.97); transform-origin: top left;
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility 0s linear var(--t-fast);
+}
+.fsel-up .fsel-menu { top: auto; bottom: calc(100% + 6px); transform: translateY(4px) scale(0.97); transform-origin: bottom left; }
+.fsel.open .fsel-menu { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-base) var(--ease-in), transform var(--t-base) var(--ease-in), visibility 0s; }
+.fsel-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 0; border-radius: var(--radius-md);
+  background: none; cursor: pointer; text-align: left; color: var(--color-text-secondary);
+  font-family: var(--font-family-body); font-size: var(--text-body-small); line-height: var(--line-height-13);
+  transition: background-color var(--t-fast) var(--ease);
+}
+.fsel-opt:hover, .fsel-opt:focus-visible { background: var(--color-container-tertiary); color: var(--color-text-primary); outline: 0; }
+.fsel-opt[aria-selected="true"] { background: var(--color-status-brand-bg); color: var(--color-brand-primary); font-weight: var(--font-weight-medium); }
+.fsel-check { width: 14px; height: 14px; flex-shrink: 0; visibility: hidden; }
+.fsel-opt[aria-selected="true"] .fsel-check { visibility: visible; }
+.tbl-pag { overflow: visible; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .fsel-menu, .fsel-chev { transition: none; } }
+
+/* ══════════ Detail: profile header (Figma: Profile Card) ══════════ */
+.page-detail { position: relative; }
+.page-detail > * { position: relative; z-index: 1; }
+.page-detail::before {
+  content: ''; position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 269px; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(255, 255, 255, 0.05) 62% 74%, transparent 74% 100%),
+    linear-gradient(115deg, transparent 0 78%, rgba(255, 255, 255, 0.04) 78% 88%, transparent 88% 100%),
+    var(--color-brand-primary);
+}
+.dt-profile { overflow: visible; }
+.dt-profile .dt-hbody { margin-top: 4px; padding: 12px; }
+.dt-banner {
+  position: relative; display: flex; align-items: flex-end; height: 120px; padding: 16px 156px;
+  border-radius: var(--radius-xl); background: var(--color-brand-primary); overflow: visible;
+  background-image: linear-gradient(115deg, transparent 0 60%, rgba(255, 255, 255, 0.05) 60% 72%, transparent 72% 100%);
+}
+.dt-name { margin: 0; font-family: var(--font-family-heading); font-weight: var(--font-weight-bold); font-size: var(--text-heading-sub-section); line-height: var(--line-height-25); color: var(--color-text-on-primary); }
+.dt-avatar {
+  position: absolute; left: 24px; top: 40px; width: 112px; height: 112px; box-sizing: border-box; padding: 4px;
+  border-radius: 9999px; background: var(--color-container-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.dt-avatar > span {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 9999px;
+  background: var(--color-brand-primary); color: var(--color-text-on-primary);
+  font-family: var(--font-family-body); font-weight: var(--font-weight-medium); font-size: 36px; line-height: 1;
+}
+.dt-banner-logo { position: absolute; right: 24px; top: 24px; height: 26px; width: auto; filter: brightness(0) invert(1); }
+.dt-pinfo { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 0 0 156px; }
+.dt-pleft { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dt-profile .dt-acts { margin-left: auto; }
+.hllab.end { justify-content: flex-end; }
+@media (max-width: 900px) { .dt-banner { padding-left: 24px; padding-right: 24px; } .dt-pinfo { padding-left: 0; padding-top: 64px; } }
+
+/* Profile card sits on the band as its own card; the Big Container follows it. */
+.dt-stack { display: flex; flex-direction: column; gap: 12px; }
+.dt-stack > * { min-width: 0; }
+.dt-profile .dt-hbody { margin: 2px; }
+.dt-big #panelSlot > :first-child { animation-delay: 0s; }

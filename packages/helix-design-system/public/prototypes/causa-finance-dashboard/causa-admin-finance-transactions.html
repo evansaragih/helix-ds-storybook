@@ -19,21 +19,21 @@
   <div class="main">
     <header class="navbar">
       <div class="nb-left"><button class="ibtn nb-toggle" type="button" id="sbToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Ciutkan sidebar"><img src="assets/ic-panel.svg" alt=""></button><span class="nb-div" aria-hidden="true"></span><div class="crumbs"><span class="muted">Finance</span><span class="sep">/</span><a class="muted" href="causa-admin-finance-dashboard.html">Finance Hub</a><span class="sep">/</span><span class="cur" id="crumbCur">Transaksi</span></div></div>
-      <div class="nav-right"><a class="btn" href="causa-admin-finance-dashboard.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.600 5.600 1.400 1.400-5 5 5 5-1.400 1.400-6.400-6.400 6.400-6.400Z"/></svg>Kembali ke Finance Hub</a><button class="btn btn-profile" type="button" aria-haspopup="menu" aria-label="Menu profil"><span class="pf-avatar">JL</span><span class="pf-name">Finance Admin</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 9 12 13.600 16.600 9 18 10.400l-6 6-6-6L7.400 9Z"/></svg></button></div>
+      <div class="nav-right"><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 14h2v2h-2v-2Zm1-10a3.500 3.500 0 0 1 1.200 6.800c-.6.200-.7.500-.7 1.200h-2c0-1.500.700-2.200 1.600-2.600A1.500 1.500 0 1 0 10.500 9.500h-2A3.500 3.500 0 0 1 12 6Z"/></svg>Bantuan</button><button class="btn btn-profile" type="button" aria-haspopup="menu" aria-label="Menu profil"><span class="pf-avatar">JL</span><span class="pf-name">Finance Admin</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 9 12 13.600 16.600 9 18 10.400l-6 6-6-6L7.400 9Z"/></svg></button></div>
     </header>
 
     <div class="scroll">
-      <div class="page">
-        <!-- Action panel, modelled on the price-list active-version card
-             (`Panel`: rounded-2xl bg-surface-default p-5 shadow-md) — the
-             primary CTAs live in their own card ABOVE the table, never in the
-             table toolbar. Export/Download stays in the toolbar per gen2. -->
-        <div class="gut" id="panelSlot"></div>
-        <div id="tableSlot"></div>
-        <div class="gut note">
-          Satu baris = satu order. Angka sintetis, dihitung dari <code>finance-data.js</code>; margin Nusantics
-          dihitung sebagai sisa (<code>before_tax &minus; komisi lab &minus; komisi provider</code>) sehingga
-          setiap baris reconcile tepat.
+      <div class="page page-detail">
+        <!-- One Content Container (Figma "Big Container") wraps the header card,
+             the summary cards and the transaction list. The CTAs live in the
+             header card, never in the table toolbar; Download stays in the
+             toolbar per gen2. -->
+        <div class="gut dt-stack">
+          <div id="profileSlot"></div>
+          <div class="dt-big">
+            <div id="panelSlot"></div>
+            <div id="tableSlot"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -64,6 +64,7 @@
   </div>
 </div>
 
+<script src="finance-select.js"></script>
 <script src="finance-catalog.js"></script>
 <script src="finance-data.js"></script>
 <script>
@@ -79,10 +80,19 @@
     dl:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>',
     down:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
     check:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>',
+    chevsL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>',
+    chevsR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>',
     chevL:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
     chevR:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',
     chevD:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>',
     plus:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    // lucide glyphs for the header tile (what kind of party) and the Nilai card
+    hospital:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg>',
+    handCoins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>',
+    flask:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
+    microscope:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>',
+    layers:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    fileText:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
     // lucide HelpCircle, as feature-causa/tutorial-help-button uses
     help:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
@@ -248,7 +258,7 @@
   let grouping = q.get('by') === 'order' ? 'order' : 'tes';
   const byOrder = function () { return grouping === 'order'; };
 
-  const PAGE = 50;   // default page size across every list
+  let PAGE = 50;   // default page size across every list; the pager's "Rows per page" changes it
   let page = 1;
   /** Row count of the active grouping: tests, or the orders they roll into. */
   function viewCount() { return byOrder() ? orderCount : rows.length; }
@@ -256,7 +266,26 @@
 
   $('crumbCur').textContent = scope.crumb;
 
-  /* ══════════ action panel (price-list Panel pattern) ══════════ */
+  /* ══════════ detail header + summary (Figma: Finance Hub / Detail) ══════════
+     One white container holds, top to bottom: the header card (identity, the
+     two actions, then description and badges), the "Nilai sebelum PPN" card,
+     the settlement cards and the transaction list. */
+
+  /* Glyph that says what kind of party this page is about. */
+  function kindIcon() {
+    if (scope.selfLab) return ICON.microscope;
+    if (scope.kind === 'lab') return ICON.flask;
+    if (scope.kind === 'provider') {
+      return FD.PROVIDERS[scope.orgId].type === 'doctor' ? ICON.handCoins : ICON.hospital;
+    }
+    return ICON.layers;
+  }
+
+  /* Badge Group: dark label pill + count. */
+  function volPill(label, n) {
+    return '<span class="vgrp"><span class="vl">' + label + '</span><span class="vn tnum">' + num(n) + '</span></span>';
+  }
+
   function renderPanel() {
     // Documents are monthly instruments; a year scope has no single one.
     const doc = scope.orgId && !isYearScope
@@ -266,88 +295,115 @@
       ? { cls: 'chip-closed', label: per.label }
       : FD.PERIOD_STATUS[per.status];
 
-    function docBtn(target, label, primary) {
+    function docBtn(target, label) {
       const d = FD.documentFor(target, period);
-      const cls = 'btn' + (primary ? ' btn-primary' : '');
       return d.available
-        ? '<a class="' + cls + '" href="' + FD.documentUrl(target, period) +
-          '" target="_blank">' + ICON.down + 'Unduh ' + label + '</a>'
-        : '<button class="' + cls + '" disabled title="Periode masih berjalan">' +
-          ICON.down + 'Unduh ' + label + '</button>';
+        ? '<a class="btn" href="' + FD.documentUrl(target, period) +
+          '" target="_blank">Unduh ' + label + '</a>'
+        : '<button class="btn" disabled title="Periode masih berjalan">Unduh ' + label + '</button>';
+    }
+    function ddItem(target, label) {
+      const d = FD.documentFor(target, period);
+      return d.available
+        ? '<a role="menuitem" href="' + FD.documentUrl(target, period) + '" target="_blank">' +
+          ICON.down + 'Unduh ' + label + '</a>'
+        : '<button role="menuitem" disabled title="Periode masih berjalan">' + ICON.down + 'Unduh ' + label + '</button>';
     }
 
     /* Self-lab issues two documents: the statement for the lab commission we
-       pay out, and the invoice for the payable we bill back. */
+       pay out, and the invoice for the payable we bill back. Two documents
+       share one "Unduh" menu; a single document is just a button. */
     const selfLabId = scope.selfLab && scope.pairs.length ? scope.pairs[0].labId : null;
-    const cta = !doc ? ''
+    const dl = !doc ? ''
       : selfLabId
-      ? docBtn({ kind: 'lab', orgId: selfLabId, scheme: 'payable' }, 'Statement Lab', false) +
-        docBtn({ kind: 'provider', orgId: scope.orgId, scheme: 'payable' }, 'Invoice Provider', true)
-      : docBtn({ kind: scope.kind, orgId: scope.orgId, scheme: scope.scheme || 'payable' },
-               doc.label, true);
+      ? '<div class="ddwrap" id="dlWrap">' +
+          '<button class="btn" type="button" id="dlBtn" aria-haspopup="menu" aria-expanded="false">Unduh' + ICON.chevD + '</button>' +
+          '<div class="ddmenu" id="dlMenu" role="menu">' +
+            ddItem({ kind: 'lab', orgId: selfLabId, scheme: 'payable' }, 'Statement Lab') +
+            ddItem({ kind: 'provider', orgId: scope.orgId, scheme: 'payable' }, 'Invoice Provider') +
+          '</div></div>'
+      : docBtn({ kind: scope.kind, orgId: scope.orgId, scheme: scope.scheme || 'payable' }, doc.label);
 
     /* Always available, whichever grouping is on screen: the dialog works in
-       orders in both cases, so there is nothing to withhold. What changes is
-       only the explanation — see the callout in the table. */
+       orders in both cases, so there is nothing to withhold. */
     const settleBtn = !tracksSettlement ? ''
       : pending.length
-      ? '<button class="btn" id="openSettle">' + ICON.check + 'Tandai Settlement</button>'
-      : '<button class="btn" disabled title="Semua order sudah settled">' + ICON.check + 'Tandai Settlement</button>';
+      ? '<button class="btn btn-primary" id="openSettle">' + ICON.check + 'Tandai Settlement</button>'
+      : '<button class="btn btn-primary" disabled title="Semua order sudah settled">' + ICON.check + 'Tandai Settlement</button>';
 
-    $('panelSlot').innerHTML =
-      '<div class="panel">' +
-        '<div class="panel-top">' +
-          '<div style="min-width:0">' +
-            '<div class="panel-titlerow">' +
-              '<h2 class="panel-title">' + esc(scope.title) + '</h2>' +
-              '<span class="chip ' + pstat.cls + '"><span class="dot"></span>' + per.label + '</span>' +
-              scope.chips.map(function (c) { return '<span class="badge badge-neutral">' + esc(c) + '</span>'; }).join('') +
-            '</div>' +
-            '<p class="panel-sub">' + esc(scope.sub) + '</p>' +
+    /* Profile card (Figma): a navy banner with the avatar hanging off its
+       lower edge and the name beside it, then badges + description on the
+       left and the two actions on the right. */
+    const initial = esc(scope.title.replace(/^dr\.\s*/i, 'd ').trim().charAt(0).toUpperCase());
+    const head =
+      '<div class="dt-card dt-profile">' +
+        '<div class="dt-card-body dt-hbody">' +
+          '<div class="dt-banner">' +
+            '<span class="dt-avatar" aria-hidden="true"><span>' + initial + '</span></span>' +
+            '<h2 class="dt-name">' + esc(scope.title) + '</h2>' +
+            '<img class="dt-banner-logo" src="assets/wordmark-default.svg" alt="">' +
           '</div>' +
-          '<div class="ctarow">' + settleBtn + cta + '</div>' +
-        '</div>' +
-        (isYearScope && scope.orgId
-          ? '<div class="callout">' + ICON.warn +
-            '<div class="body"><div class="d">Invoice dan statement diterbitkan per bulan. ' +
-            'Pilih satu periode bulanan di Finance Hub untuk menerbitkan dokumen.</div></div></div>'
-          : doc && !doc.available
-          ? '<div class="callout">' + ICON.warn +
-            '<div class="body"><div class="d">Periode ' + per.label + ' masih berjalan. ' +
-            doc.label + ' baru bisa diterbitkan setelah periode berakhir.</div></div></div>'
-          : '') +
-        // Same split bar as the Ringkasan overview, scoped to this counterparty:
-        // a row of figures makes you do the division yourself, the bar shows
-        // where this counterparty's money actually sits.
-        // align-items:start — the settlement column is taller than the split block,
-        // and stretching would strand the bar at the bottom of a tall gap.
-        '<div class="hero-grid" style="margin-top:20px;align-items:start">' +
-          '<div class="hero-main">' +
-            '<div>' +
-              '<div class="hero-label">Nilai sebelum PPN</div>' +
-              '<div class="hero-value tnum">' + rp(agg.beforeTax) + '</div>' +
-              '<div class="hero-meta">' + num(FD.groupByService(rows).length) + ' jenis layanan · ' +
-                num(scope.pairs.length) + (scope.kind === 'lab' ? ' provider' : ' lab') + '</div>' +
-              // volume behind the money — see finance-data `volume()`
-              (function () {
-                const v = FD.volume(rows);
-                return '<div class="volrow">' +
-                  [['Order', v.orderCount], ['Tes', v.testCount], ['Sampel', v.sampleCount]]
-                    .map(function (x) {
-                      return '<div class="vi"><span class="vl">' + x[0] + '</span>' +
-                        '<span class="vv tnum">' + num(x[1]) + '</span></div>';
-                    }).join('') + '</div>';
-              })() +
+          '<div class="dt-pinfo">' +
+            '<div class="dt-pleft">' +
+              '<div class="dt-badges"><span class="chip ' + pstat.cls + '"><span class="dot"></span>' + per.label + '</span>' +
+                scope.chips.map(function (c) { return '<span class="badge badge-brand dt-bm">' + esc(c) + '</span>'; }).join('') +
+              '</div>' +
+              '<span class="dt-desc">' + esc(scope.sub) + '</span>' +
             '</div>' +
-            splitBlock() +
+            '<div class="ctarow dt-acts">' + dl + settleBtn + '</div>' +
           '</div>' +
-          settlePanel() +
         '</div>' +
       '</div>';
 
+    const notice = isYearScope && scope.orgId
+      ? '<div class="callout">' + ICON.warn +
+        '<div class="body"><div class="d">Invoice dan statement diterbitkan per bulan. ' +
+        'Pilih satu periode bulanan di Finance Hub untuk menerbitkan dokumen.</div></div></div>'
+      : doc && !doc.available
+      ? '<div class="callout">' + ICON.warn +
+        '<div class="body"><div class="d">Periode ' + per.label + ' masih berjalan. ' +
+        doc.label + ' baru bisa diterbitkan setelah periode berakhir.</div></div></div>'
+      : '';
+
+    const v = FD.volume(rows);
+    const parts = splitParts();
+    const value =
+      '<div class="dt-card">' +
+        '<div class="dt-card-head"><div class="dt-card-t">' +
+          '<span class="itile itile-subtle-neutral">' + ICON.fileText + '</span>' +
+          '<span class="dt-card-title">Nilai sebelum PPN</span></div></div>' +
+        '<div class="dt-card-body">' +
+          '<div class="dt-figure">' +
+            '<div><div class="hero-value tnum">' + rp(agg.beforeTax) + '</div>' +
+              '<div class="hero-meta">' + num(FD.groupByService(rows).length) + ' jenis layanan · ' +
+                num(scope.pairs.length) + (scope.kind === 'lab' ? ' provider' : ' lab') + '</div></div>' +
+            // volume behind the money — see finance-data `volume()`
+            '<div class="dt-vols">' + volPill('Order', v.orderCount) + volPill('Tes', v.testCount) +
+              volPill('Sampel', v.sampleCount) + '</div>' +
+          '</div>' +
+          '<div class="dt-dist"><div>' + parts.chart + '</div><div class="dt-legend">' + parts.legend + '</div></div>' +
+        '</div>' +
+      '</div>';
+
+    // The profile card is its own card on the navy band; everything else
+    // lives in the white container under it (Figma: Profile Card + Big Container).
+    $('profileSlot').innerHTML = head;
+    $('panelSlot').innerHTML = notice + value + settleCards();
+
     const ob = $('openSettle');
     if (ob) ob.onclick = openDialog;
+    const db = $('dlBtn');
+    if (db) db.onclick = function (e) {
+      e.stopPropagation();
+      const open = $('dlMenu').classList.toggle('open');
+      db.setAttribute('aria-expanded', String(open));
+    };
   }
+  // One document-level listener closes the Unduh menu (the panel re-renders).
+  document.addEventListener('click', function () {
+    const m = $('dlMenu');
+    if (m) { m.classList.remove('open'); $('dlBtn').setAttribute('aria-expanded', 'false'); }
+  });
 
   /* The split, with the part this page actually documents held at full
      strength and the rest receding. A leg is not always one segment: payable
@@ -376,7 +432,13 @@
     return '<td class="num tnum doccol">' + value + '</td>';
   }
 
-  function splitBlock() {
+  /* The split is always drawn lab · Nusantics · provider, so a payable bracket
+     (lab + Nusantics) covers two neighbours and the provider's own commission
+     sits at the end, where a statement bracket can reach it too. The bars the
+     page does not document recede. */
+  const SEG_ORDER = ['lab', 'nus', 'prov'];
+
+  function splitParts() {
     const base = agg.beforeTax || 1;
     const SEG = {
       lab:  { id: 'lab',  cls: 'seg-lab',  key: 'Komisi Lab',       amount: agg.labComm,
@@ -386,19 +448,18 @@
       nus:  { id: 'nus',  cls: 'seg-nus',  key: 'Margin Nusantics', amount: agg.nusanticsMargin,
               sw: 'var(--color-brand-primary)' },
     };
-    const segs = FD.segOrder(LEGS).map(function (k) { return SEG[k]; });
+    const segs = SEG_ORDER.map(function (k) { return SEG[k]; });
     // A negative take cannot be drawn as width; it is reported in the legend.
     const draw = segs.map(function (g) { return Math.max(0, g.amount); });
     const drawn = draw.reduce(function (a, b) { return a + b; }, 0) || 1;
     const w = draw.map(function (d) { return d / drawn * 100; });
     const on = {};
     LEGS.forEach(function (k) { FD.LEG_META[k].segs.forEach(function (sg) { on[sg] = 1; }); });
+    const dim = function (g) { return LEGS.length && !on[g.id]; };
 
-    const bar = '<div class="splitbar">' +
+    const bar = '<div class="dt-bar">' +
       segs.map(function (g, i) {
-        return '<div class="' + g.cls + (LEGS.length && !on[g.id] ? ' dim' : '') +
-          '" style="width:' + w[i] + '%">' +
-          (w[i] > 7 ? '<span>' + pct(g.amount / base * 100) + '</span>' : '') + '</div>';
+        return '<div class="' + g.cls + (dim(g) ? ' dim' : '') + '" style="width:' + w[i] + '%"></div>';
       }).join('') + '</div>';
 
     // One bracket per documented leg, spanning the segments it covers.
@@ -410,36 +471,45 @@
       const span = idx.reduce(function (a, i) { return a + w[i]; }, 0);
       const col = m.segs[0] === 'prov' ? 'var(--color-brand-secondary)'
         : m.segs.length > 1 ? 'var(--color-brand-primary)' : 'var(--color-brand-tertiary)';
-      return '<div class="hlrow"><div style="width:' + off + '%;flex:none"></div>' +
-        '<div class="hlwrap" style="width:' + span + '%;flex:none;color:' + col + '">' +
-          '<div class="hlbrk"></div>' +
-          '<div class="hllab"><span class="amt">' + rp(FD.legAmount(agg, k)) + '</span>' +
-          m.label + ' <span class="doc">\u2192 ' +
+      // The label sits under its bracket's side: left for lab and payable, right
+      // for the provider's, which lives at the far end of the bar.
+      return '<div class="dt-doc">' +
+        '<div class="hlrow"><div style="width:' + off + '%;flex:none"></div>' +
+          '<div class="hlwrap" style="width:' + span + '%;flex:none;color:' + col + '">' +
+            '<div class="hlbrk"></div></div></div>' +
+        '<div class="hllab' + (m.segs[0] === 'prov' ? ' end' : '') + '"><span class="amt">' + rp(FD.legAmount(agg, k)) + '</span>' +
+          m.label + ' <span class="doc">→ ' +
           (m.doc === 'invoice' ? 'Invoice' : 'Statement of Account') + '</span></div>' +
-        '</div></div>';
+      '</div>';
     }).join('');
 
-    return '<div>' + bar + brackets +
-      '<div class="splitkey">' +
-        segs.map(function (g) {
-          return '<div class="k"><span class="sw" style="background:' + g.sw +
-            (LEGS.length && !on[g.id] ? ';opacity:.4' : '') + '"></span>' +
-            '<div><div class="kt">' + g.key + '</div>' +
-            '<div class="kv tnum"' + (g.amount < 0 ? ' style="color:var(--color-text-error)"' : '') +
-            '>' + rp(g.amount) + '</div></div></div>';
-        }).join('') +
-      '</div></div>';
+    const legend = segs.map(function (g) {
+      return '<div class="dt-lrow"><span class="sw" style="background:' + g.sw +
+        (dim(g) ? ';opacity:.35' : '') + '"></span>' +
+        '<span class="kt">' + g.key + '</span>' +
+        '<span class="kp tnum">' + pct(g.amount / base * 100) + '</span>' +
+        '<span class="kv tnum"' + (g.amount < 0 ? ' style="color:var(--color-text-error)"' : '') + '>' +
+          rp(g.amount) + '</span></div>';
+    }).join('');
+
+    return { chart: bar + brackets, legend: legend };
   }
 
   /* Settlement is the other half of this page: what the split means in cash,
-     and how much of it has moved. It keeps the control-panel shape the
-     overview uses for its period check. */
-  function legBlock(kind, title) {
+     and how much of it has moved. Each leg is its own card; a card is a title,
+     a badge saying whose money it is, and its rows. */
+  function settleCard(title, badge, body) {
+    return '<div class="dt-card">' +
+      '<div class="dt-card-head"><span class="dt-card-title">' + title + '</span>' +
+        '<span class="badge badge-brand dt-bm">' + badge + '</span></div>' +
+      '<div class="dt-card-body">' + body + '</div></div>';
+  }
+
+  function legRows(kind) {
     const a = FD.settlement(agg, kind);
     const col = kind === 'payable' ? 'var(--color-brand-primary)' : 'var(--color-brand-secondary)';
     const verb = kind === 'incentive' ? 'dicairkan' : 'dibayarkan';
-    return '<div class="ctrl-title">' + title + '</div>' +
-      ctrlRow('Akrual periode', rp(a.accrued), 'strong') +
+    return ctrlRow('Akrual periode', rp(a.accrued), 'strong') +
       ctrlRow('Sudah ' + verb, rp(a.realized)) +
       ctrlRow('Sisa', rp(a.outstanding)) +
       '<div class="bar" style="margin-top:10px"><i style="width:' + (a.ratio * 100) +
@@ -451,40 +521,35 @@
       '</div>';
   }
 
-  function settlePanel() {
+  function settleCards() {
+    let cards;
     /* Lab: accrual only. There is no realized figure to show, and inventing a
        progress bar here would imply a payment record that does not exist. */
     if (!tracksSettlement) {
       const inc = rows.reduce(function (a, t) {
         return a + (t.scheme === 'incentive' ? t.labComm : 0); }, 0);
-      return '<div class="ctrl">' +
-        '<div class="ctrl-title">Komisi lab \u00b7 Terutang ke pihak ini</div>' +
+      cards = settleCard('Komisi lab', 'Terutang ke pihak ini',
         ctrlRow('Akrual periode', rp(agg.labComm), 'strong') +
         ctrlRow('Dari order insentif', rp(inc)) +
         ctrlRow('Dari order payable', rp(agg.labComm - inc)) +
-        ctrlRow('Progres', 'Belum terlacak') +
-        '</div>';
+        ctrlRow('Progres', 'Belum terlacak'));
+    } else if (scope.selfLab) {
+      /* One entity, two roles: Nusantics invoices it as the provider and pays
+         it as the lab. Both legs are shown because each is its own document
+         with its own date, and the difference between them is our margin.
+         Only the payable settles, though: the lab leg has no payment record
+         here either, so it is stated as an accrual with no progress bar. */
+      cards = settleCard('Payable', 'Ditagih sebagai provider', legRows('payable')) +
+        settleCard('Komisi lab', 'Dibayar sebagai lab',
+          ctrlRow('Akrual periode', rp(agg.labComm), 'strong') +
+          ctrlRow('Selisih kedua kaki', rp(agg.platformFee)) +
+          ctrlRow('Progres', 'Belum terlacak'));
+    } else {
+      cards = legKind === 'payable'
+        ? settleCard('Payable', 'Diterima dari pihak ini', legRows('payable'))
+        : settleCard('Insentif', 'Dibayarkan ke pihak ini', legRows('incentive'));
     }
-    /* One entity, two roles: Nusantics invoices it as the provider and pays
-       it as the lab. Both legs are shown because each is its own document
-       with its own date, and the difference between them is our margin.
-       Only the payable settles, though: the lab leg has no payment record
-       here either, so it is stated as an accrual with no progress bar. */
-    if (scope.selfLab) {
-      return '<div class="ctrl">' +
-        legBlock('payable', 'Payable \u00b7 Ditagih sebagai provider') +
-        '<div class="ctrl-sep"></div>' +
-        '<div class="ctrl-title">Komisi lab \u00b7 Dibayar sebagai lab</div>' +
-        ctrlRow('Akrual periode', rp(agg.labComm), 'strong') +
-        ctrlRow('Progres', 'Belum terlacak') +
-        '<div class="ctrl-sep"></div>' +
-        '<div class="ctrl-row strong"><span class="ctrl-lab">Selisih kedua kaki</span>' +
-        '<span class="ctrl-val tnum">' + rp(agg.platformFee) + '</span></div>' +
-        '</div>';
-    }
-    const dir = legKind === 'payable' ? 'Diterima dari' : 'Dibayarkan ke';
-    return '<div class="ctrl">' + legBlock(legKind, legLabel + ' \u00b7 ' + dir + ' pihak ini') +
-      '</div>';
+    return '<div class="dt-settle">' + cards + '</div>';
   }
 
   function ctrlRow(label, value, cls) {
@@ -604,16 +669,16 @@
               '<button class="seg' + (!byOrder() ? ' active' : '') + '" data-by="tes">Per Tes</button>' +
               '<button class="seg' + (byOrder() ? ' active' : '') + '" data-by="order">Per Order</button>' +
             '</div></div>' +
-          // gen2 right region: filter/sort group, then the download ButtonDropdown
+          // filter/sort as secondary icon buttons, the guide, then Download (primary)
           '<div class="tr"><div class="icon-group">' +
-            '<button class="ibtn on" title="Filters">' + ICON.filter + '</button>' +
+            '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
             '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
           '</div>' +
-          '<button class="btn btn-sm">' + ICON.dl + 'Download' + ICON.chevD + '</button>' +
-          helpBtn() + '</div>' +
+          helpBtn() +
+          '<button class="btn btn-sm btn-primary">' + ICON.dl + 'Download</button></div>' +
         '</div>' +
         (byOrder() || !tracksSettlement ? ''
-          : '<div class="tbl-callout"><div class="callout info">' + ICON.info +
+          : '<div class="tbl-callout"><div class="callout">' + ICON.info +
             '<div class="body"><div class="t">Tampilan per tes</div>' +
             '<div class="d">Satu baris di sini adalah satu tes, tetapi settlement selalu menandai ' +
             '<strong>order secara utuh</strong>. Tandai Settlement tetap bisa dijalankan dari ' +
@@ -635,6 +700,11 @@
           '<tbody>' + (body || '<tr><td colspan="' + COLS.length + '" class="empty">No results.</td></tr>') + '</tbody>' +
         '</table></div>' +
         pager() +
+        '<div class="tbl-callout tbl-callout-foot"><div class="callout">' + ICON.info +
+          '<div class="body"><div class="d">Satu baris = satu order. Angka sintetis, dihitung dari ' +
+          '<code>finance-data.js</code>; margin Nusantics dihitung sebagai sisa ' +
+          '(<code>before_tax &minus; komisi lab &minus; komisi provider</code>) sehingga setiap baris ' +
+          'reconcile tepat.</div></div></div></div>' +
       '</div>';
 
     bindToggle();
@@ -643,6 +713,12 @@
       b.onclick = function () { page = +b.dataset.page; renderTable(); };
     });
   }
+
+  document.addEventListener('fsel-change', function (e) {
+    const d = e.detail;
+    if (d.name === 'page') { page = +d.value; renderTable(); }
+    else if (d.name === 'rows') { PAGE = +d.value; page = 1; renderTable(); }
+  });
 
   function bindToggle() {
     const el = $('byToggle');
@@ -659,14 +735,18 @@
           u.set('by', grouping);
           history.replaceState(null, '', location.pathname + '?' + u.toString());
         } catch (e) { /* file:// — not worth surfacing */ }
-        renderPanel();
+        // Grouping only changes the table: the header and summary cards stay put.
         renderTable();
+        Array.prototype.forEach.call(
+          $('tableSlot').querySelectorAll('.tbl-callout, .tbl-scroll, .tbl-pag'),
+          function (el) { el.classList.add('tbl-swap'); });
       };
     });
   }
 
   function pager() {
-    const btns = ['<button class="pag-btn" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>' + ICON.chevL + '</button>'];
+    const btns = ['<button class="pag-btn" data-page="1"' + (page === 1 ? ' disabled' : '') + '>' + ICON.chevsL + '</button>',
+      '<button class="pag-btn" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>' + ICON.chevL + '</button>'];
     const show = [];
     for (let i = 1; i <= pageCountOf(); i++) if (i === 1 || i === pageCountOf() || Math.abs(i - page) <= 1) show.push(i);
     let last = 0;
@@ -676,9 +756,12 @@
       last = i;
     });
     btns.push('<button class="pag-btn" data-page="' + (page + 1) + '"' + (page === pageCountOf() ? ' disabled' : '') + '>' + ICON.chevR + '</button>');
+    btns.push('<button class="pag-btn" data-page="' + pageCountOf() + '"' + (page === pageCountOf() ? ' disabled' : '') + '>' + ICON.chevsR + '</button>');
     return '<div class="tbl-pag"><div class="pag-l">' +
-      '<select class="pag-sel"><option selected>50</option><option>100</option><option>200</option></select>' +
-      '<span class="pag-count">' + num(viewCount()) + ' results</span></div>' +
+      '<span class="pag-count">Showing page</span>' +
+      FSel.markup('page', Array.from({ length: pageCountOf() }, function (_, i) { return i + 1; }), page, true) +
+      '<span class="pag-count">of ' + pageCountOf() + '</span><span class="pag-sep"></span>' +
+      '<span class="pag-count">Rows per page</span>' + FSel.markup('rows', [10, 50, 100], PAGE, true) + '</div>' +
       '<div class="pag-r">' + btns.join('') + '</div></div>';
   }
 
