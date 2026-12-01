@@ -69,7 +69,7 @@
           <div class="gut">
             <div class="cc">
               <div class="cc-head">
-                <div class="itile itile-subtle-neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
+                <div class="itile itile-subtle-primary" id="arusTile"></div>
                 <div class="cc-title">Arus Kas Periode</div>
               </div>
               <div class="cc-body cc-body--white"><div class="cashwrap" id="netSlot"></div></div>
@@ -109,7 +109,9 @@
 
 <!-- SheetJS: the overview exports the test list as a real .xlsx -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="finance-icons.js"></script>
 <script src="finance-select.js"></script>
+<script src="finance-filter.js"></script>
 <script src="finance-catalog.js"></script>
 <script src="finance-data.js"></script>
 <script>
@@ -428,9 +430,10 @@
     }
 
     const st = isYear ? null : FD.PERIOD_STATUS[FD.periodOf(state.period).status];
-    $('periodChip').className = isYear ? 'chip chip-closed' : 'chip ' + st.cls;
+    // Figma: a year is a Neutral Badge with no status dot (a month keeps its status colour + dot)
+    $('periodChip').className = isYear ? 'chip badge-neutral' : 'chip ' + st.cls;
     $('periodChip').innerHTML = isYear
-      ? '<span class="dot"></span>' + FD.scopeLabel(state.year) + ' \u00b7 ' + num(periodIds().length) + ' periode'
+      ? FD.scopeLabel(state.year) + ' \u00b7 ' + num(periodIds().length) + ' periode'
       : '<span class="dot"></span>' + st.label;
 
   }
@@ -549,7 +552,7 @@
 
     $('heroSlot').innerHTML =
       '<div class="hero-main">' +
-        '<div class="fhead fhead--title"><div class="itile itile-solid-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>' +
+        '<div class="fhead fhead--title"><div class="itile itile-subtle-primary">' + FIcons.chartBar + '</div>' +
           '<span class="fhead-t">Distribusi Tri-Partit</span><span class="badge badge-brand">Sebelum PPN</span></div><div class="fbody">' +
         // Not "Pendapatan": on a BY_PROVIDER order the provider bills the
         // patient, so this value is never Nusantics revenue. Under PSAK 72 the
@@ -745,14 +748,14 @@
     $('netSlot').innerHTML =
       '<div class="cashgrid">' +
         '<div class="cashcol cashcol--in">' +
-          '<div class="cashcol-head"><span class="itile itile-subtle-primary">' + ICON.up + '</span><span class="cashcol-t">Masuk</span></div><div class="cashbody">' +
+          '<div class="cashcol-head"><span class="itile itile-subtle-primary">' + FIcons.arrowUp + '</span><span class="cashcol-t">Masuk</span></div><div class="cashbody">' +
           cashLeg('Penerimaan dari pelanggan', c.customerIn, 'in') +
           // Our receivable, even though the house noun for it is the
           // provider's "payable" — the Payable History page owns that word.
           cashLeg('Penerimaan payable provider', c.payableIn, 'in') +
         '</div></div>' +
         '<div class="cashcol cashcol--out">' +
-          '<div class="cashcol-head"><span class="itile itile-subtle-secondary">' + ICON.down + '</span><span class="cashcol-t">Keluar</span></div><div class="cashbody">' +
+          '<div class="cashcol-head"><span class="itile itile-subtle-secondary">' + FIcons.arrowDown + '</span><span class="cashcol-t">Keluar</span></div><div class="cashbody">' +
           cashLeg('Pembayaran komisi lab', c.labOut, 'out') +
           cashLeg('Pembayaran insentif provider', c.providerOut, 'out') +
         '</div></div>' +
@@ -771,6 +774,9 @@
   }
 
   /* One glyph per tab (Figma: Tabs Horizontal, leading icon). */
+  /* table header tile per tab (Figma Icon Tile glyphs) */
+  const TB_ICON = { 'provider-payable': FIcons.officeBuilding, 'provider-incentive': FIcons.currencyDollar, 'lab': FIcons.flask, 'lab-sendiri': FIcons.officeBuilding };
+  document.getElementById('arusTile').innerHTML = FIcons.exchange;
   const TAB_ICON = {
     'ringkasan': '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path transform="translate(0 1)" d="M 9.25 0 L 15.25 0 C 15.664 0 16 0.336 16 0.75 L 16 5.75 C 16 6.164 15.664 6.5 15.25 6.5 L 9.25 6.5 C 8.836 6.5 8.5 6.164 8.5 5.75 L 8.5 0.75 C 8.5 0.336 8.836 0 9.25 0 Z M 6.75 0 L 0.75 0 C 0.336 0 0 0.336 0 0.75 L 0 5.75 C 0 6.164 0.336 6.5 0.75 6.5 L 6.75 6.5 C 7.164 6.5 7.5 6.164 7.5 5.75 L 7.5 0.75 C 7.5 0.336 7.164 0 6.75 0 Z M 0 8.25 L 0 13.25 C 0 13.664 0.336 14 0.75 14 L 6.75 14 C 7.164 14 7.5 13.664 7.5 13.25 L 7.5 8.25 C 7.5 7.836 7.164 7.5 6.75 7.5 L 0.75 7.5 C 0.336 7.5 0 7.836 0 8.25 Z M 9.25 14 L 15.25 14 C 15.664 14 16 13.664 16 13.25 L 16 8.25 C 16 7.836 15.664 7.5 15.25 7.5 L 9.25 7.5 C 8.836 7.5 8.5 7.836 8.5 8.25 L 8.5 13.25 C 8.5 13.664 8.836 14 9.25 14 Z"/></svg>',
     'provider-payable': '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path transform="translate(1 0)" d="M 14 15.375 L 14 16 L 0 16 L 0 15.375 C 0 15.168 0.168 15 0.375 15 L 1 15 L 1 3.75 C 1 3.336 1.336 3 1.75 3 L 4.5 3 L 4.5 0.75 C 4.5 0.336 4.836 0 5.25 0 L 8.75 0 C 9.164 0 9.5 0.336 9.5 0.75 L 9.5 3 L 12.25 3 C 12.664 3 13 3.336 13 3.75 L 13 15 L 13.625 15 C 13.832 15 14 15.168 14 15.375 Z M 9.625 6 L 8.375 6 C 8.168 6 8 6.168 8 6.375 L 8 7.625 C 8 7.832 8.168 8 8.375 8 L 9.625 8 C 9.832 8 10 7.832 10 7.625 L 10 6.375 C 10 6.168 9.832 6 9.625 6 Z M 4.375 8 L 5.625 8 C 5.832 8 6 7.832 6 7.625 L 6 6.375 C 6 6.168 5.832 6 5.625 6 L 4.375 6 C 4.168 6 4 6.168 4 6.375 L 4 7.625 C 4 7.832 4.168 8 4.375 8 Z M 7.625 12 L 6.375 12 C 6.168 12 6 12.168 6 12.375 L 6 15 L 8 15 L 8 12.375 C 8 12.168 7.832 12 7.625 12 Z M 9.625 9 L 8.375 9 C 8.168 9 8 9.168 8 9.375 L 8 10.625 C 8 10.832 8.168 11 8.375 11 L 9.625 11 C 9.832 11 10 10.832 10 10.625 L 10 9.375 C 10 9.168 9.832 9 9.625 9 Z M 6 9.375 C 6 9.168 5.832 9 5.625 9 L 4.375 9 C 4.168 9 4 9.168 4 9.375 L 4 10.625 C 4 10.832 4.168 11 4.375 11 L 5.625 11 C 5.832 11 6 10.832 6 10.625 L 6 9.375 Z M 5.688 3 L 6.5 3 L 6.5 3.812 C 6.5 3.862 6.52 3.91 6.555 3.945 C 6.59 3.98 6.638 4 6.688 4 L 7.312 4 C 7.362 4 7.41 3.98 7.445 3.945 C 7.48 3.91 7.5 3.862 7.5 3.812 L 7.5 3 L 8.312 3 C 8.362 3 8.41 2.98 8.445 2.945 C 8.48 2.91 8.5 2.862 8.5 2.812 L 8.5 2.188 C 8.5 2.138 8.48 2.09 8.445 2.055 C 8.41 2.02 8.362 2 8.312 2 L 7.5 2 L 7.5 1.188 C 7.5 1.138 7.48 1.09 7.445 1.055 C 7.41 1.02 7.362 1 7.312 1 L 6.688 1 C 6.638 1 6.59 1.02 6.555 1.055 C 6.52 1.09 6.5 1.138 6.5 1.188 L 6.5 2 L 5.688 2 C 5.638 2 5.59 2.02 5.555 2.055 C 5.52 2.09 5.5 2.138 5.5 2.188 L 5.5 2.812 C 5.5 2.862 5.52 2.91 5.555 2.945 C 5.59 2.98 5.638 3 5.688 3 Z"/></svg>',
@@ -836,19 +842,51 @@
     '</div>';
   }
 
+  /* Table conditions (Toolbar Filter). Each table offers the columns it varies
+     on: a settlement status where the section settles, a city where there is
+     more than one. State is kept per table id. `set` is called by a table before
+     it renders its shell; the toolbar reads it. */
+  const SORT_FIELDS = [
+    { key: 'name', label: 'Nama' }, { key: 'orders', label: 'Order' }, { key: 'beforeTax', label: 'Nilai Sebelum PPN' },
+    { key: 'labComm', label: 'Komisi Lab' }, { key: 'providerComm', label: 'Komisi Provider' }, { key: 'nusanticsMargin', label: 'Margin Nusantics' },
+  ];
+  const FF = {
+    state: {}, pending: null,
+    cur: function (id) { return this.state[id] || { filters: {}, sorts: [] }; },
+    apply: function (id, rows, sch) {
+      const c = this.cur(id);
+      const keep = FToolbar.test(c.filters, function (r, k) {
+        return k === 'status' ? (FD.settlement(r, sch).outstanding <= 0 ? 'done' : 'open') : r.city;
+      });
+      return FToolbar.sortList(rows.filter(keep), c.sorts, function (r, k) { return k === 'name' ? String(r.name || '') : (r[k] || 0); });
+    },
+    set: function (id, rows, sch) {
+      const f = [];
+      if (sch) f.push({ key: 'status', label: 'Status', options: [{ v: 'open', label: 'Belum lunas' }, { v: 'done', label: 'Lunas' }] });
+      const cities = rows.map(function (r) { return r.city; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; });
+      if (cities.length > 1) f.push({ key: 'city', label: 'Kota', options: cities.map(function (c) { return { v: c, label: c }; }) });
+      const has = rows.length ? rows[0] : {};
+      this.pending = { id: id, fields: f, sortFields: SORT_FIELDS.filter(function (o) { return o.key in has; }) };
+    },
+  };
+
   function toolbar(title, chips, tableId) {
+    const fg = FF.pending; FF.pending = null;
+    const tbId = fg ? fg.id : null;
     return '<div class="tbl-toolbar">' +
-        '<div class="tl"><span class="itile itile-subtle-neutral">' + ICON.dl + '</span>' +
+        '<div class="tl"><span class="itile itile-subtle-primary">' + (TB_ICON[state.tab] || FIcons.officeBuilding) + '</span>' +
           '<div class="tbl-title">' + title + '</div></div>' +
         // Right region (Figma): bulk actions -> filter/sort icon buttons -> guide
-        // -> Download (primary).
+        // -> Download (primary). The icon buttons open the Toolbar Filter below.
         '<div class="tr">' + (tableId ? bulkActions(tableId) : '') + '<div class="icon-group">' +
-          '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
-          '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
+          '<button class="ibtn"' + (tbId ? ' data-ftb="' + tbId + ':add"' : '') + ' title="Filters">' + ICON.filter + '</button>' +
+          '<button class="ibtn"' + (tbId ? ' data-ftb="' + tbId + ':sort"' : '') + ' title="Sort">' + ICON.sort + '</button>' +
         '</div>' +
         helpBtn() +
         '<button class="btn btn-sm btn-primary">' + ICON.dl + 'Download</button></div>' +
-      '</div>';
+      '</div>' +
+      (fg ? '<div class="tbl-chips">' + FToolbar.markup(fg.id, { fields: fg.fields, sortFields: fg.sortFields,
+        filters: FF.cur(fg.id).filters, sorts: FF.cur(fg.id).sorts }) + '</div>' : '');
   }
 
   function pagination(n) {
@@ -906,7 +944,8 @@
      ledger is lab commission, so the lab leads and the accrued column is the
      lab commission itself rather than a separate payable/incentive figure. */
   function pairTable(sch) {
-    const rows = scopeRows(FD.pairRows, sch);
+    const rowsAll = scopeRows(FD.pairRows, sch), fid = state.tab + ':pair';
+    const rows = FF.apply(fid, rowsAll, sch);
     const isLab = !sch;
     const isPay = sch === 'payable';
     const kind = sch || 'lab';
@@ -961,6 +1000,7 @@
     }).join('');
 
     const minW = cols.reduce(function (a, c) { return a + c.w; }, 0);
+    FF.set(fid, rowsAll, sch);
     return dirStrip(sch) +
       tableShell('Rekap per Pasangan Provider &times; Lab (Sebelum PPN)',
         [periodChipLabel(), 'Skema: ' + (sch ? FD.SCHEMES[sch].short : 'Semua')],
@@ -968,7 +1008,8 @@
   }
 
   function providerTable(sch) {
-    const rows = scopeRows(FD.providerRows, sch);
+    const rowsAll = scopeRows(FD.providerRows, sch), fid = state.tab;
+    const rows = FF.apply(fid, rowsAll, sch);
     const isPay = sch === 'payable';
     const legs = FD.documentedLegs('provider', sch, false);
     const cols = [
@@ -1003,6 +1044,7 @@
         '<td>' + progCell(st, sch) + '</td></tr>';
     }).join('');
 
+    FF.set(fid, rowsAll, sch);
     return dirStrip(sch) +
       tableShell('Rekap per Provider: ' + FD.SCHEMES[sch].label + ' (Sebelum PPN)',
         [periodChipLabel(), 'Skema: ' + FD.SCHEMES[sch].short], cols, body,
@@ -1011,7 +1053,8 @@
   }
 
   function labTable() {
-    const rows = scopeRows(function (id) { return FD.labRows(id); });
+    const rowsAll = scopeRows(function (id) { return FD.labRows(id); });
+    const rows = FF.apply('lab', rowsAll, null);
     const cols = [
       { label: 'Lab', w: 210 }, { label: 'Kota', w: 130 },
       { label: 'Provider', w: 80, num: true }, { label: 'Order', w: 64, num: true },
@@ -1041,6 +1084,7 @@
           : '<span class="badge badge-neutral">Periode berjalan</span>') + '</td></tr>';
     }).join('');
 
+    FF.set('lab', rowsAll, null);
     return dirStrip(null) +
       tableShell('Rekap per Lab: Semua Skema (Sebelum PPN)',
         [periodChipLabel(), 'Skema: Semua'], cols, body, 1296, rows.length,
@@ -1056,7 +1100,8 @@
      of the 8-12% a third-party order leaves. Both legs are highlighted
      because both are real money on a real document with its own date. */
   function selfLabTable() {
-    const rows = scopeRows(function (id) { return FD.selfLabRows(id); });
+    const rowsAll = scopeRows(function (id) { return FD.selfLabRows(id); });
+    const rows = FF.apply('lab-sendiri', rowsAll, 'payable');
     // No Tier column: a self-lab pair is INTERNAL by definition.
     const cols = [
       { label: 'Provider / Lab', w: 196 },
@@ -1092,6 +1137,7 @@
 
     const minW = cols.reduce(function (a, c) { return a + c.w; }, 0);
     // no direction strip (Figma): the tab and the table title already say it
+    FF.set('lab-sendiri', rowsAll, 'payable');
     return tableShell('Rekap Lab Sendiri (Sebelum PPN)',
         [periodChipLabel(), 'Satu entitas \u00b7 dua dokumen'], cols, body, minW, rows.length);
   }
@@ -1105,10 +1151,26 @@
     category: 170, service: 230, testId: 200, rpp: 124, komisi: 118, payable: 134, take: 124 };
   let TL_PAGE = 50;   // default page size across every list; the pager's "Rows per page" changes it
 
+  /* Ringkasan's conditions: the same Toolbar Filter, on the test list. */
+  const TL_SORT = [{ key: 'date', label: 'Tanggal Order' }, { key: 'rpp', label: 'RPP (dengan PPN)' },
+    { key: 'komisi', label: 'Komisi Provider' }, { key: 'payable', label: 'Payable' }, { key: 'take', label: 'Nusantics Take' }];
+  function tlFields(all) {
+    const u = function (k) { return all.map(function (r) { return r[k]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort(); };
+    return [
+      { key: 'category', label: 'Kategori', options: u('_category').map(function (c) { return { v: c, label: c }; }) },
+      { key: 'margin', label: 'Margin', options: [{ v: 'neg', label: 'Negatif' }, { v: 'pos', label: 'Tidak negatif' }] },
+      { key: 'provider', label: 'Provider', options: u('provider').map(function (c) { return { v: c, label: c }; }) },
+      { key: 'lab', label: 'Lab', options: u('lab').map(function (c) { return { v: c, label: c }; }) },
+    ];
+  }
   function tlRows() {
     const all = FD.testListRows(scopeId());
-    return state.cat && state.cat !== 'all'
-      ? all.filter(function (r) { return r._category === state.cat; }) : all;
+    const c = state.tl || { filters: {}, sorts: [] };
+    const keep = FToolbar.test(c.filters, function (r, k) {
+      return k === 'category' ? r._category : k === 'margin' ? (r.take < 0 ? 'neg' : 'pos') : r[k];
+    });
+    const keyOf = { date: 'orderedAt', rpp: 'rpp', komisi: 'komisi', payable: 'payable', take: 'take' };
+    return FToolbar.sortList(all.filter(keep), c.sorts, function (r, k) { return r[keyOf[k]]; });
   }
 
   function fmtDateTime(d) {
@@ -1170,12 +1232,12 @@
       (sum.negative ? ' \u00b7 ' + num(sum.negative) + ' margin negatif' : '');
     return '<div class="tbl-wrap">' +
         '<div class="tbl-toolbar">' +
-          '<div class="tl"><span class="itile itile-subtle-neutral">' + ICON.sheet + '</span>' +
+          '<div class="tl"><span class="itile itile-subtle-primary">' + FIcons.clipboardList + '</span>' +
             '<div class="tbl-title">Seluruh Tes Periode di Semua Skema</div>' +
             '<span class="badge badge-neutral dt-bm">' + summary + '</span></div>' +
           '<div class="tr"><div class="icon-group">' +
-            '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
-            '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
+            '<button class="ibtn" data-ftb="tl:add" title="Filters">' + ICON.filter + '</button>' +
+            '<button class="ibtn" data-ftb="tl:sort" title="Sort">' + ICON.sort + '</button>' +
           '</div>' + helpBtn() +
           '<div class="ddwrap">' +
             '<button class="btn btn-sm btn-primary" id="tlDl">' + ICON.dl + 'Download' + ICON.chevD + '</button>' +
@@ -1186,13 +1248,8 @@
             '</div>' +
           '</div></div>' +
         '</div>' +
-        '<div class="tbl-chips"><div class="chips-l">' +
-          '<button class="fpill">Periode: ' + FD.scopeLabel(scopeId()) + ' ' + ICON.chevD + '</button>' +
-          cats.map(function (c) {
-            return '<button class="fpill' + ((state.cat || 'all') === c ? '' : ' ghost') + '" data-tlcat="' + c + '">' +
-              (c === 'all' ? 'Semua kategori' : c) + '</button>';
-          }).join('') +
-        '</div><button class="reset-btn" data-tlcat="all">Reset</button></div>' +
+        '<div class="tbl-chips">' + FToolbar.markup('tl', { fields: tlFields(FD.testListRows(scopeId())), sortFields: TL_SORT,
+          filters: (state.tl || {}).filters || {}, sorts: (state.tl || {}).sorts || [] }) + '</div>' +
         '<div class="tbl-scroll"><table class="t2" style="min-width:' + minW + 'px">' +
           '<colgroup>' + cols.map(function (c) { return '<col style="width:' + TL_W[c.key] + 'px">'; }).join('') + '</colgroup>' +
           '<thead><tr>' + cols.map(function (c) {
@@ -1206,9 +1263,6 @@
   function bindTestList(root) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-tlpage]'), function (b) {
       b.onclick = function () { state.page = +b.dataset.tlpage; renderTables(); };
-    });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-tlcat]'), function (b) {
-      b.onclick = function () { state.cat = b.dataset.tlcat; state.page = 1; renderTables(); };
     });
     $('tlDl').onclick = function (e) { e.stopPropagation(); $('tlMenu').classList.toggle('open'); };
     Array.prototype.forEach.call($('tlMenu').children, function (b) {
@@ -1675,10 +1729,18 @@
     });
   }
 
+  document.addEventListener('ftoolbar-change', function (e) {
+    const d = e.detail, c = { filters: d.filters, sorts: d.sorts };
+    if (d.id === 'tl') state.tl = c; else FF.state[d.id] = c;
+    state.page = 1;
+    renderTables();
+  });
+
   document.addEventListener('fsel-change', function (e) {
     const d = e.detail;
     if (d.name === 'tlpage') { state.page = +d.value; renderTables(); }
     else if (d.name === 'tlrows') { TL_PAGE = +d.value; state.page = 1; renderTables(); }
+
   });
 
   function render() {
