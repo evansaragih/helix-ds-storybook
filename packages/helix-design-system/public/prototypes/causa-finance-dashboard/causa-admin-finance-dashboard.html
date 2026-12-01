@@ -429,9 +429,10 @@
     }
 
     const st = isYear ? null : FD.PERIOD_STATUS[FD.periodOf(state.period).status];
-    $('periodChip').className = isYear ? 'chip chip-closed' : 'chip ' + st.cls;
+    // Figma: a year is a Neutral Badge with no status dot (a month keeps its status colour + dot)
+    $('periodChip').className = isYear ? 'chip badge-neutral' : 'chip ' + st.cls;
     $('periodChip').innerHTML = isYear
-      ? '<span class="dot"></span>' + FD.scopeLabel(state.year) + ' \u00b7 ' + num(periodIds().length) + ' periode'
+      ? FD.scopeLabel(state.year) + ' \u00b7 ' + num(periodIds().length) + ' periode'
       : '<span class="dot"></span>' + st.label;
 
   }

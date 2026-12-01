@@ -781,7 +781,7 @@ td.cbcell, th.cbcell { padding-right: 0; width: 44px; }
   border-radius: var(--radius-xl); box-shadow: var(--shadow-card);
 }
 .period-left, .pstat { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.pb-label { font-size: var(--text-body-small); line-height: var(--line-height-13); font-weight: var(--font-weight-medium); color: var(--color-text-tertiary); white-space: nowrap; }
+.pb-label { font-size: var(--text-body-small); line-height: var(--line-height-13); font-weight: var(--font-weight-regular); color: var(--color-text-tertiary); white-space: nowrap; }
 .periodbar .stepper { background: var(--color-container-secondary); border: 0; }
 .periodbar .stepper button:hover:not(:disabled) { background: var(--color-container-primary); }
 .periodbar .yearbtn { background: var(--color-container-secondary); border: 0; }
