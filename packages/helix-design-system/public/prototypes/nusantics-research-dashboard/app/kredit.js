@@ -56,9 +56,9 @@
     copy:'M9 9h10v12H9zM5 15V3h10',
     lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
     chat:'M3 21l1.7-5A9 9 0 1 1 8 19.3L3 21z',
-    coin:'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v4c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 9v4c0 1.7 3.6 3 8 3s8-1.3 8-3V9M4 13v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4',
+    coin:'M14 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82',
     wa:'M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2-1.9.6z',
-    doc:'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6'
+    doc:'M2 6h4M2 10h4M2 14h4M2 18h4M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM9.5 8h5M9.5 12H16M9.5 16H14'
   };
   var ico=function(n,c){return '<svg class="rn-i s'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>'};
   var solidErr='<svg class="rn-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -139,14 +139,16 @@
     return '<section class="kr-hist"><div class="kr-hist__head"><h2>'+t('hist')+'</h2><p>'+t('histS')+'</p></div>'+
       '<div class="kr-hist__body"><div class="kr-tbl"><table><thead><tr><th>'+t('cDate')+'</th><th>'+t('cType')+'</th><th>'+t('cDesc')+'</th><th>'+t('cRef')+'</th><th class="kr-act"></th></tr></thead><tbody>'+rowsFor(state.page).map(row).join('')+'</tbody></table></div>'+pager()+'</div></section>';
   }
+  var waIco='<svg class="kr-fi" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill-rule="evenodd" d="M7.11107 0.875C3.78998 0.875 1.09741 3.54651 1.09741 6.84228C1.09741 7.96966 1.41274 9.02404 1.96036 9.92357L0.875 13.125L4.20448 12.0673C5.06603 12.5399 6.05689 12.8096 7.11107 12.8096C10.4326 12.8096 13.125 10.1377 13.125 6.84228C13.125 3.54651 10.4326 0.875 7.11107 0.875ZM10.1014 9.10848C9.95996 9.45921 9.32012 9.7793 9.03779 9.79404C8.75577 9.809 8.74773 10.0126 7.21014 9.34467C5.67273 8.67655 4.74778 7.05206 4.67485 6.94745C4.60187 6.84321 4.0793 6.0985 4.1075 5.34907C4.13588 4.59949 4.54628 4.24586 4.69276 4.09877C4.83908 3.95147 5.00683 3.92509 5.10926 3.92342C5.23034 3.92145 5.30876 3.91981 5.39837 3.92312C5.48789 3.92651 5.62237 3.90439 5.7388 4.21403C5.85517 4.52364 6.13372 5.28462 6.16935 5.36216C6.20495 5.43979 6.22699 5.52967 6.17214 5.62934C6.11713 5.72923 6.08896 5.79163 6.00914 5.8777C5.92889 5.96378 5.84032 6.07026 5.76874 6.13607C5.68889 6.20895 5.6055 6.28843 5.68944 6.44421C5.77333 6.59988 6.06277 7.1102 6.50371 7.53074C7.07041 8.07136 7.55912 8.25068 7.70952 8.33238C7.86032 8.41452 7.9503 8.40539 8.04382 8.30698C8.1369 8.20857 8.44411 7.87642 8.5523 7.72814C8.66045 7.57944 8.76179 7.60856 8.90072 7.66445C9.03957 7.72056 9.78001 8.11716 9.93084 8.19905C10.0815 8.28078 10.1822 8.32289 10.2182 8.38772C10.2542 8.4528 10.2429 8.75771 10.1014 9.10848Z"/></svg>';
+  var chIco='<svg class="kr-fi kr-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.52827 5.52729C3.78862 5.26694 4.21073 5.26694 4.47108 5.52729L7.99967 9.05589L11.5283 5.52729C11.7886 5.26694 12.2107 5.26694 12.4711 5.52729C12.7314 5.78764 12.7314 6.20975 12.4711 6.4701L8.47108 10.4701C8.21073 10.7305 7.78862 10.7305 7.52827 10.4701L3.52827 6.4701C3.26792 6.20975 3.26792 5.78764 3.52827 5.52729Z"/></svg>';
   function acc(key,title,body){
     var open=state.panel===key;
-    return '<section class="kr-acc'+(open?' is-open':'')+'"><button class="kr-acc__h" type="button" data-acc="'+key+'" aria-expanded="'+open+'" aria-controls="kr-'+key+'"><span>'+title+'</span>'+ico('down')+'</button>'+
+    return '<section class="kr-acc'+(open?' is-open':'')+'"><button class="kr-acc__h" type="button" data-acc="'+key+'" aria-expanded="'+open+'" aria-controls="kr-'+key+'"><span>'+title+'</span>'+chIco+'</button>'+
       '<div class="kr-acc__b" id="kr-'+key+'"'+(open?'':' hidden')+'>'+body+'</div></section>';
   }
   function side(){
     var steps=[['n1','1'],['n2','2'],['n3','3']].map(function(s){return '<li><span class="kr-step">'+s[1]+'</span><div><b>'+t(s[0])+'</b><p>'+t(s[0]+'d')+'</p></div></li>'}).join('');
-    var need='<ol class="kr-steps">'+steps+'</ol><a class="rn-btn rn-btn--primary rn-btn--block" href="#" data-wa>'+ico('wa')+t('wa')+'</a>';
+    var need='<ol class="kr-steps">'+steps+'</ol><a class="rn-btn rn-btn--primary rn-btn--block" href="#" data-wa>'+waIco+t('wa')+'</a>';
     var how=['h1','h2','h3','h4'].map(function(k){return '<div class="kr-how"><b>'+t(k)+'</b><p>'+t(k+'d')+'</p></div>'}).join('');
     return '<aside class="kr-side">'+acc('need',t('needT'),need)+acc('how',t('howT'),how)+'</aside>';
   }

@@ -16,8 +16,8 @@
 .kr-hero__pill{padding:3px 10px;border-radius:9999px;background:var(--rn-primary);color:#fff;font-weight:500;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .kr-hero__bal{display:flex;align-items:center;gap:12px;height:50px;padding:0 12px;border-radius:12px;background:#fde1ce;color:var(--rn-text-subtle)}
 .kr-hero__bal b{font-size:16px;line-height:24px;font-weight:500;letter-spacing:-.16px}
-.kr-hero__tile{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#fff;color:var(--rn-primary);box-shadow:0 1px 2px var(--rn-shadow)}
-.kr-hero__tile svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kr-hero__tile{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#fff;color:var(--rn-primary);box-shadow:0 1px 2px var(--rn-shadow)}
+.kr-hero__tile svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kr-hero__note{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px}
 .kr-hero__note .rn-i{font-size:16px;color:#fff}
 
@@ -97,23 +97,23 @@
 
 /* ───────── Side accordions ───────── */
 .kr-acc{flex:none;background:#fff;border:1px solid var(--rn-stroke);border-radius:12px;box-shadow:0 1px 2px var(--rn-shadow);overflow:hidden}
-.kr-acc__h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:40px;padding:0 12px;text-align:left;font-weight:500;letter-spacing:-.13px;color:var(--rn-text);transition:background .15s}
-.kr-acc__h:hover{background:#fafafa}
-.kr-acc__h .rn-i{font-size:16px;color:var(--rn-text-subtle);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.kr-acc.is-open .kr-acc__h .rn-i{transform:rotate(180deg)}
+.kr-acc.is-open{background:var(--rn-subtle);padding:2px}
+.kr-acc__h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:8px 12px;text-align:left;font-weight:400;letter-spacing:-.13px;color:var(--rn-text);transition:background .15s}
+.kr-acc.is-open .kr-acc__h{background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 1px 2px var(--rn-shadow)}
+.kr-acc:not(.is-open) .kr-acc__h:hover{background:#fafafa}
+.kr-acc__h .kr-chev{flex:none;color:#3a3a3b;fill:currentColor;stroke:none}
 .kr-acc__b{padding:12px;display:flex;flex-direction:column;gap:12px;animation:kr-open .28s cubic-bezier(.16,1,.3,1) backwards}
 .kr-acc__b[hidden]{display:none}
-.kr-acc:has(#kr-how:not([hidden])) .kr-acc__b{background:var(--rn-subtle);gap:12px}
-.kr-steps{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:24px}
-.kr-steps li{position:relative;display:flex;gap:21px;align-items:flex-start}
-.kr-steps li>div{max-width:172px}
-.kr-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:-20px;width:1px;background:var(--rn-stroke)}
-.kr-step{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--rn-stroke);box-shadow:0 1px 2px var(--rn-shadow);color:var(--rn-text-subtle);font-size:13px;}
+.kr-steps{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.kr-steps li{position:relative;display:flex;gap:16px;align-items:flex-start}
+.kr-steps li>div{width:154px;line-height:19.2px}
+.kr-steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:40px;bottom:-12px;width:1px;background:var(--rn-stroke)}
+.kr-step{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--rn-stroke);box-shadow:0 1px 2px var(--rn-shadow);color:var(--rn-text-subtle);font-size:13px;font-weight:400}
 .kr-steps b,.kr-how b{display:block;font-weight:500;color:var(--rn-text-subtle)}
-.kr-steps p,.kr-how p{margin-top:2px;color:var(--rn-text-subtler);letter-spacing:-.01px}
+.kr-steps p,.kr-how p{margin-top:0;color:var(--rn-text-subtler);letter-spacing:-.01px;line-height:19.2px}
 .kr-how b{color:var(--rn-text)}
-.kr-acc .rn-btn--block{margin-top:2px}
-.kr-acc .rn-btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;font-size:16px}
+.kr-acc .rn-btn--block{height:36px;margin-top:0;font-weight:400;border:1px solid var(--rn-primary-pressed);border-radius:6px}
+.kr-acc .rn-btn .kr-fi{fill:currentColor;stroke:none;width:14px;height:14px;flex:none}
 @keyframes kr-open{from{opacity:0;transform:translateY(-4px)}}
 
 /* ───────── Transaction sheet ───────── */
