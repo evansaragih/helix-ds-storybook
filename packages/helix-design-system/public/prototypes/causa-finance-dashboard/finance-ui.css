@@ -436,7 +436,7 @@ td.tid { color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; 
 .cashleg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .cashleg-lab { font-weight: var(--font-weight-medium); color: var(--color-text-primary); min-width: 0; }
 .cashleg-lab em { font-style: normal; font-weight: var(--font-weight-regular); color: var(--color-text-tertiary); }
-.cashleg-amt { font-family: var(--font-family-heading); font-weight: var(--font-weight-bold); font-size: var(--text-body-large); line-height: var(--line-height-20); white-space: nowrap; }
+.cashleg-amt { font-family: var(--font-family-body); font-weight: var(--font-weight-medium); font-size: var(--text-body-large);  /* Figma: Label/Large-label, Rubik Medium 20 */ line-height: var(--line-height-20); white-space: nowrap; }
 .cashleg-foot { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-tertiary); margin-top: 6px; }
 .cashleg-foot strong { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
 
