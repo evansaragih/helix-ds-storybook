@@ -61,6 +61,7 @@
   </div>
 </div>
 
+<script src="finance-icons.js"></script>
 <script src="finance-select.js"></script>
 <script src="finance-filter.js"></script>
 <script src="finance-catalog.js"></script>
@@ -408,7 +409,7 @@
     const value =
       '<div class="dt-card">' +
         '<div class="dt-card-head"><div class="dt-card-t">' +
-          '<span class="itile itile-subtle-neutral">' + ICON.fileText + '</span>' +
+          '<span class="itile itile-subtle-primary">' + FIcons.fileInvoiceDollar + '</span>' +
           '<span class="dt-card-title">Nilai sebelum PPN</span></div></div>' +
         '<div class="dt-card-body">' +
           '<div class="dt-figure">' +
@@ -536,9 +537,12 @@
   /* Settlement is the other half of this page: what the split means in cash,
      and how much of it has moved. Each leg is its own card; a card is a title,
      a badge saying whose money it is, and its rows. */
+  /* card header tile (Figma Icon Tile glyphs) */
+  const SETTLE_ICON = { 'Insentif': FIcons.handHoldingUsd, 'Payable': FIcons.moneyBillWave, 'Komisi lab': FIcons.coins };
   function settleCard(title, badge, body) {
     return '<div class="dt-card">' +
-      '<div class="dt-card-head"><span class="dt-card-title">' + title + '</span>' +
+      '<div class="dt-card-head"><div class="dt-card-t"><span class="itile itile-subtle-primary">' + (SETTLE_ICON[title] || '') + '</span>' +
+        '<span class="dt-card-title">' + title + '</span></div>' +
         '<span class="badge badge-brand dt-bm">' + badge + '</span></div>' +
       '<div class="dt-card-body">' + body + '</div></div>';
   }
@@ -703,7 +707,8 @@
     $('tableSlot').innerHTML =
       '<div class="tbl-wrap">' +
         '<div class="tbl-toolbar">' +
-          '<div class="tl"><div class="tbl-title">Daftar Transaksi (Sebelum PPN)</div>' +
+          '<div class="tl"><span class="itile itile-subtle-primary">' + (scope.kind === 'lab' ? FIcons.flask : (tracksSettlement && !scope.selfLab && legKind === 'incentive') ? FIcons.currencyDollar : FIcons.officeBuilding) + '</span>' +
+            '<div class="tbl-title">Daftar Transaksi (Sebelum PPN)</div>' +
             '<div class="segmented sm" id="byToggle">' +
               '<button class="seg' + (!byOrder() ? ' active' : '') + '" data-by="tes">Per Tes</button>' +
               '<button class="seg' + (byOrder() ? ' active' : '') + '" data-by="order">Per Order</button>' +
