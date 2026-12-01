@@ -110,6 +110,7 @@
 <!-- SheetJS: the overview exports the test list as a real .xlsx -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="finance-select.js"></script>
+<script src="finance-filter.js"></script>
 <script src="finance-catalog.js"></script>
 <script src="finance-data.js"></script>
 <script>
@@ -836,19 +837,51 @@
     '</div>';
   }
 
+  /* Table conditions (Toolbar Filter). Each table offers the columns it varies
+     on: a settlement status where the section settles, a city where there is
+     more than one. State is kept per table id. `set` is called by a table before
+     it renders its shell; the toolbar reads it. */
+  const SORT_FIELDS = [
+    { key: 'name', label: 'Nama' }, { key: 'orders', label: 'Order' }, { key: 'beforeTax', label: 'Nilai Sebelum PPN' },
+    { key: 'labComm', label: 'Komisi Lab' }, { key: 'providerComm', label: 'Komisi Provider' }, { key: 'nusanticsMargin', label: 'Margin Nusantics' },
+  ];
+  const FF = {
+    state: {}, pending: null,
+    cur: function (id) { return this.state[id] || { filters: {}, sorts: [] }; },
+    apply: function (id, rows, sch) {
+      const c = this.cur(id);
+      const keep = FToolbar.test(c.filters, function (r, k) {
+        return k === 'status' ? (FD.settlement(r, sch).outstanding <= 0 ? 'done' : 'open') : r.city;
+      });
+      return FToolbar.sortList(rows.filter(keep), c.sorts, function (r, k) { return k === 'name' ? String(r.name || '') : (r[k] || 0); });
+    },
+    set: function (id, rows, sch) {
+      const f = [];
+      if (sch) f.push({ key: 'status', label: 'Status', options: [{ v: 'open', label: 'Belum lunas' }, { v: 'done', label: 'Lunas' }] });
+      const cities = rows.map(function (r) { return r.city; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; });
+      if (cities.length > 1) f.push({ key: 'city', label: 'Kota', options: cities.map(function (c) { return { v: c, label: c }; }) });
+      const has = rows.length ? rows[0] : {};
+      this.pending = { id: id, fields: f, sortFields: SORT_FIELDS.filter(function (o) { return o.key in has; }) };
+    },
+  };
+
   function toolbar(title, chips, tableId) {
+    const fg = FF.pending; FF.pending = null;
+    const tbId = fg ? fg.id : null;
     return '<div class="tbl-toolbar">' +
         '<div class="tl"><span class="itile itile-subtle-neutral">' + ICON.dl + '</span>' +
           '<div class="tbl-title">' + title + '</div></div>' +
         // Right region (Figma): bulk actions -> filter/sort icon buttons -> guide
-        // -> Download (primary).
+        // -> Download (primary). The icon buttons open the Toolbar Filter below.
         '<div class="tr">' + (tableId ? bulkActions(tableId) : '') + '<div class="icon-group">' +
-          '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
-          '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
+          '<button class="ibtn"' + (tbId ? ' data-ftb="' + tbId + ':add"' : '') + ' title="Filters">' + ICON.filter + '</button>' +
+          '<button class="ibtn"' + (tbId ? ' data-ftb="' + tbId + ':sort"' : '') + ' title="Sort">' + ICON.sort + '</button>' +
         '</div>' +
         helpBtn() +
         '<button class="btn btn-sm btn-primary">' + ICON.dl + 'Download</button></div>' +
-      '</div>';
+      '</div>' +
+      (fg ? '<div class="tbl-chips">' + FToolbar.markup(fg.id, { fields: fg.fields, sortFields: fg.sortFields,
+        filters: FF.cur(fg.id).filters, sorts: FF.cur(fg.id).sorts }) + '</div>' : '');
   }
 
   function pagination(n) {
@@ -906,7 +939,8 @@
      ledger is lab commission, so the lab leads and the accrued column is the
      lab commission itself rather than a separate payable/incentive figure. */
   function pairTable(sch) {
-    const rows = scopeRows(FD.pairRows, sch);
+    const rowsAll = scopeRows(FD.pairRows, sch), fid = state.tab + ':pair';
+    const rows = FF.apply(fid, rowsAll, sch);
     const isLab = !sch;
     const isPay = sch === 'payable';
     const kind = sch || 'lab';
@@ -961,6 +995,7 @@
     }).join('');
 
     const minW = cols.reduce(function (a, c) { return a + c.w; }, 0);
+    FF.set(fid, rowsAll, sch);
     return dirStrip(sch) +
       tableShell('Rekap per Pasangan Provider &times; Lab (Sebelum PPN)',
         [periodChipLabel(), 'Skema: ' + (sch ? FD.SCHEMES[sch].short : 'Semua')],
@@ -968,7 +1003,8 @@
   }
 
   function providerTable(sch) {
-    const rows = scopeRows(FD.providerRows, sch);
+    const rowsAll = scopeRows(FD.providerRows, sch), fid = state.tab;
+    const rows = FF.apply(fid, rowsAll, sch);
     const isPay = sch === 'payable';
     const legs = FD.documentedLegs('provider', sch, false);
     const cols = [
@@ -1003,6 +1039,7 @@
         '<td>' + progCell(st, sch) + '</td></tr>';
     }).join('');
 
+    FF.set(fid, rowsAll, sch);
     return dirStrip(sch) +
       tableShell('Rekap per Provider: ' + FD.SCHEMES[sch].label + ' (Sebelum PPN)',
         [periodChipLabel(), 'Skema: ' + FD.SCHEMES[sch].short], cols, body,
@@ -1011,7 +1048,8 @@
   }
 
   function labTable() {
-    const rows = scopeRows(function (id) { return FD.labRows(id); });
+    const rowsAll = scopeRows(function (id) { return FD.labRows(id); });
+    const rows = FF.apply('lab', rowsAll, null);
     const cols = [
       { label: 'Lab', w: 210 }, { label: 'Kota', w: 130 },
       { label: 'Provider', w: 80, num: true }, { label: 'Order', w: 64, num: true },
@@ -1041,6 +1079,7 @@
           : '<span class="badge badge-neutral">Periode berjalan</span>') + '</td></tr>';
     }).join('');
 
+    FF.set('lab', rowsAll, null);
     return dirStrip(null) +
       tableShell('Rekap per Lab: Semua Skema (Sebelum PPN)',
         [periodChipLabel(), 'Skema: Semua'], cols, body, 1296, rows.length,
@@ -1056,7 +1095,8 @@
      of the 8-12% a third-party order leaves. Both legs are highlighted
      because both are real money on a real document with its own date. */
   function selfLabTable() {
-    const rows = scopeRows(function (id) { return FD.selfLabRows(id); });
+    const rowsAll = scopeRows(function (id) { return FD.selfLabRows(id); });
+    const rows = FF.apply('lab-sendiri', rowsAll, 'payable');
     // No Tier column: a self-lab pair is INTERNAL by definition.
     const cols = [
       { label: 'Provider / Lab', w: 196 },
@@ -1092,6 +1132,7 @@
 
     const minW = cols.reduce(function (a, c) { return a + c.w; }, 0);
     // no direction strip (Figma): the tab and the table title already say it
+    FF.set('lab-sendiri', rowsAll, 'payable');
     return tableShell('Rekap Lab Sendiri (Sebelum PPN)',
         [periodChipLabel(), 'Satu entitas \u00b7 dua dokumen'], cols, body, minW, rows.length);
   }
@@ -1105,10 +1146,26 @@
     category: 170, service: 230, testId: 200, rpp: 124, komisi: 118, payable: 134, take: 124 };
   let TL_PAGE = 50;   // default page size across every list; the pager's "Rows per page" changes it
 
+  /* Ringkasan's conditions: the same Toolbar Filter, on the test list. */
+  const TL_SORT = [{ key: 'date', label: 'Tanggal Order' }, { key: 'rpp', label: 'RPP (dengan PPN)' },
+    { key: 'komisi', label: 'Komisi Provider' }, { key: 'payable', label: 'Payable' }, { key: 'take', label: 'Nusantics Take' }];
+  function tlFields(all) {
+    const u = function (k) { return all.map(function (r) { return r[k]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort(); };
+    return [
+      { key: 'category', label: 'Kategori', options: u('_category').map(function (c) { return { v: c, label: c }; }) },
+      { key: 'margin', label: 'Margin', options: [{ v: 'neg', label: 'Negatif' }, { v: 'pos', label: 'Tidak negatif' }] },
+      { key: 'provider', label: 'Provider', options: u('provider').map(function (c) { return { v: c, label: c }; }) },
+      { key: 'lab', label: 'Lab', options: u('lab').map(function (c) { return { v: c, label: c }; }) },
+    ];
+  }
   function tlRows() {
     const all = FD.testListRows(scopeId());
-    return state.cat && state.cat !== 'all'
-      ? all.filter(function (r) { return r._category === state.cat; }) : all;
+    const c = state.tl || { filters: {}, sorts: [] };
+    const keep = FToolbar.test(c.filters, function (r, k) {
+      return k === 'category' ? r._category : k === 'margin' ? (r.take < 0 ? 'neg' : 'pos') : r[k];
+    });
+    const keyOf = { date: 'orderedAt', rpp: 'rpp', komisi: 'komisi', payable: 'payable', take: 'take' };
+    return FToolbar.sortList(all.filter(keep), c.sorts, function (r, k) { return r[keyOf[k]]; });
   }
 
   function fmtDateTime(d) {
@@ -1174,8 +1231,8 @@
             '<div class="tbl-title">Seluruh Tes Periode di Semua Skema</div>' +
             '<span class="badge badge-neutral dt-bm">' + summary + '</span></div>' +
           '<div class="tr"><div class="icon-group">' +
-            '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
-            '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
+            '<button class="ibtn" data-ftb="tl:add" title="Filters">' + ICON.filter + '</button>' +
+            '<button class="ibtn" data-ftb="tl:sort" title="Sort">' + ICON.sort + '</button>' +
           '</div>' + helpBtn() +
           '<div class="ddwrap">' +
             '<button class="btn btn-sm btn-primary" id="tlDl">' + ICON.dl + 'Download' + ICON.chevD + '</button>' +
@@ -1186,13 +1243,8 @@
             '</div>' +
           '</div></div>' +
         '</div>' +
-        '<div class="tbl-chips"><div class="chips-l">' +
-          '<button class="fpill">Periode: ' + FD.scopeLabel(scopeId()) + ' ' + ICON.chevD + '</button>' +
-          cats.map(function (c) {
-            return '<button class="fpill' + ((state.cat || 'all') === c ? '' : ' ghost') + '" data-tlcat="' + c + '">' +
-              (c === 'all' ? 'Semua kategori' : c) + '</button>';
-          }).join('') +
-        '</div><button class="reset-btn" data-tlcat="all">Reset</button></div>' +
+        '<div class="tbl-chips">' + FToolbar.markup('tl', { fields: tlFields(FD.testListRows(scopeId())), sortFields: TL_SORT,
+          filters: (state.tl || {}).filters || {}, sorts: (state.tl || {}).sorts || [] }) + '</div>' +
         '<div class="tbl-scroll"><table class="t2" style="min-width:' + minW + 'px">' +
           '<colgroup>' + cols.map(function (c) { return '<col style="width:' + TL_W[c.key] + 'px">'; }).join('') + '</colgroup>' +
           '<thead><tr>' + cols.map(function (c) {
@@ -1206,9 +1258,6 @@
   function bindTestList(root) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-tlpage]'), function (b) {
       b.onclick = function () { state.page = +b.dataset.tlpage; renderTables(); };
-    });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-tlcat]'), function (b) {
-      b.onclick = function () { state.cat = b.dataset.tlcat; state.page = 1; renderTables(); };
     });
     $('tlDl').onclick = function (e) { e.stopPropagation(); $('tlMenu').classList.toggle('open'); };
     Array.prototype.forEach.call($('tlMenu').children, function (b) {
@@ -1675,10 +1724,18 @@
     });
   }
 
+  document.addEventListener('ftoolbar-change', function (e) {
+    const d = e.detail, c = { filters: d.filters, sorts: d.sorts };
+    if (d.id === 'tl') state.tl = c; else FF.state[d.id] = c;
+    state.page = 1;
+    renderTables();
+  });
+
   document.addEventListener('fsel-change', function (e) {
     const d = e.detail;
     if (d.name === 'tlpage') { state.page = +d.value; renderTables(); }
     else if (d.name === 'tlrows') { TL_PAGE = +d.value; state.page = 1; renderTables(); }
+
   });
 
   function render() {

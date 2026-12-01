@@ -44,9 +44,6 @@
 <div class="dlg-overlay" id="dlgOverlay">
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="dlg-head">
-      <div class="itile-md">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-      </div>
       <div style="min-width:0">
         <div class="dlg-title" id="dlgTitle">Tandai Settlement</div>
         <div class="dlg-desc" id="dlgDesc"></div>
@@ -65,6 +62,7 @@
 </div>
 
 <script src="finance-select.js"></script>
+<script src="finance-filter.js"></script>
 <script src="finance-catalog.js"></script>
 <script src="finance-data.js"></script>
 <script>
@@ -94,6 +92,7 @@
     layers:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
     fileText:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    infoFill: '<svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 8C119 8 8 119.1 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 110c23.2 0 42 18.8 42 42s-18.8 42-42 42-42-18.8-42-42 18.8-42 42-42zm56 254c0 6.6-5.4 12-12 12h-88c-6.6 0-12-5.4-12-12v-24c0-6.6 5.4-12 12-12h12v-64h-12c-6.6 0-12-5.4-12-12v-24c0-6.6 5.4-12 12-12h64c6.6 0 12 5.4 12 12v100h12c6.6 0 12 5.4 12 12v24z"/></svg>',
     // lucide HelpCircle, as feature-causa/tutorial-help-button uses
     help:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
     warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
@@ -122,8 +121,8 @@
         title: FD.PROVIDERS[p.providerId].name + ' × ' + FD.LABS[p.labId].name,
         crumb: FD.PROVIDERS[p.providerId].name,
         chips: ['Pasangan', 'Skema: ' + FD.SCHEMES[p.scheme].short],
-        sub: 'Satu pasangan provider × lab. Dokumen tidak diterbitkan di level ini: ' +
-             'invoice dan statement selalu per organisasi.',
+        note: 'Satu pasangan provider × lab. Dokumen tidak diterbitkan di level ini: ' +
+              'invoice dan statement selalu per organisasi.',
       };
     }
     if (provId && FD.PROVIDERS[provId]) {
@@ -140,18 +139,18 @@
           kind: 'provider', orgId: provId, pairs: pairs, scheme: sch, selfLab: true,
           title: o.name, crumb: o.name,
           chips: [FD.PROVIDER_TYPE[o.type], 'Lab sendiri'],
-          sub: o.city + ' · ditagih sebagai provider, dibayar sebagai lab · platform fee ' +
-               pct(o.platformFeePct) + ' dari RPP.',
+          loc: o.city,
+          note: 'Ditagih sebagai provider, dibayar sebagai lab · platform fee ' + pct(o.platformFeePct) + ' dari RPP.',
         };
       }
       return {
         kind: 'provider', orgId: provId, pairs: pairs, scheme: sch, selfLab: false,
         title: o.name, crumb: o.name,
         chips: [FD.PROVIDER_TYPE[o.type], 'Skema: ' + (sch ? FD.SCHEMES[sch].short : 'Semua')],
-        sub: o.city + ' · ' + pairs.length + ' lab · ' +
-             (sch === 'payable'
-               ? 'Provider menagih pasien langsung, lalu berutang ke Nusantics.'
-               : 'Nusantics menagih pelanggan, lalu membayarkan insentif rujukan ke dokter.'),
+        loc: o.city + ' · ' + pairs.length + ' lab',
+        note: sch === 'payable'
+          ? 'Provider menagih pasien langsung, lalu berutang ke Nusantics.'
+          : 'Nusantics menagih pelanggan, lalu membayarkan insentif rujukan ke dokter.',
       };
     }
     if (labId && FD.LABS[labId]) {
@@ -161,14 +160,14 @@
         kind: 'lab', orgId: labId, pairs: pairs, scheme: null,
         title: o.name, crumb: o.name,
         chips: ['Lab', 'Skema: Semua'],
-        sub: o.city + ' · ' + pairs.length + ' provider · ' +
-             'Komisi lab terutang pada setiap order, apa pun skema providernya.',
+        loc: o.city + ' · ' + pairs.length + ' provider',
+        note: 'Komisi lab terutang pada setiap order, apa pun skema providernya.',
       };
     }
     return {
       kind: 'all', pairs: FD.PAIRS.slice(), scheme: null,
       title: 'Semua transaksi', crumb: 'Semua transaksi',
-      chips: ['Skema: Semua'], sub: 'Seluruh provider dan lab pada periode ini.',
+      chips: ['Skema: Semua'], note: 'Seluruh provider dan lab pada periode ini.',
     };
   })();
 
@@ -261,7 +260,42 @@
   let PAGE = 50;   // default page size across every list; the pager's "Rows per page" changes it
   let page = 1;
   /** Row count of the active grouping: tests, or the orders they roll into. */
-  function viewCount() { return byOrder() ? orderCount : rows.length; }
+  /* Conditions edited in the Toolbar Filter row under the table toolbar.
+     A column is offered only where this page varies on it: the provider on a
+     provider page is the same on every row, so it is not a filter. */
+  let tb = { filters: {}, sorts: [] };
+  function uniq(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }); }
+  function tbFields() {
+    const f = [];
+    if (tracksSettlement) f.push({ key: 'status', label: 'Status settlement', options: [
+      { v: 'pending', label: 'Belum ' + (legKind === 'payable' ? 'dibayarkan' : 'dicairkan') }, { v: 'settled', label: 'Sudah ' + legVerb }] });
+    if (showScheme) f.push({ key: 'scheme', label: 'Skema', options: ['payable', 'incentive'].map(function (k) { return { v: k, label: FD.SCHEMES[k].short }; }) });
+    if (showProvider) f.push({ key: 'provider', label: 'Provider', options: uniq(rows.map(function (t) { return t.providerId; }))
+      .map(function (id) { return { v: id, label: FD.PROVIDERS[id].name }; }) });
+    if (showLab) f.push({ key: 'lab', label: 'Lab', options: uniq(rows.map(function (t) { return t.labId; }))
+      .map(function (id) { return { v: id, label: FD.LABS[id].name }; }) });
+    return f;
+  }
+  function tbSortFields() {
+    const f = [{ key: 'date', label: 'Tanggal' }, { key: 'beforeTax', label: 'Sebelum PPN' }];
+    if (isPay) f.push({ key: 'payable', label: 'Payable' });
+    if (!isPay && !isLabScope) f.push({ key: 'providerComm', label: 'Komisi Provider' });
+    if (!isLabScope || true) f.push({ key: 'labComm', label: 'Komisi Lab' });
+    if (isPay && !scope.selfLab) f.push({ key: 'providerComm', label: 'Komisi Provider' });
+    if (!scope.selfLab) f.push({ key: 'nusanticsMargin', label: 'Margin Nusantics' });
+    return f.filter(function (x, i, a) { return a.findIndex(function (y) { return y.key === x.key; }) === i; });
+  }
+  function visible() {
+    const keep = FToolbar.test(tb.filters, function (t, k) {
+      return k === 'status' ? (t.settled ? 'settled' : 'pending') : k === 'scheme' ? t.scheme : k === 'provider' ? t.providerId : t.labId;
+    });
+    return rows.filter(keep);
+  }
+  function sorted(list) {
+    return FToolbar.sortList(list, tb.sorts, function (t, k) { return k === 'date' ? t.orderedAt : t[k]; },
+      function (a, b) { return a.orderedAt - b.orderedAt || String(a.orderId).localeCompare(String(b.orderId)); });
+  }
+  function viewCount() { const v = visible(); return byOrder() ? toOrders(v).length : v.length; }
   function pageCountOf() { return Math.max(1, Math.ceil(viewCount() / PAGE)); }
 
   $('crumbCur').textContent = scope.crumb;
@@ -347,8 +381,12 @@
             '<div class="dt-pleft">' +
               '<div class="dt-badges"><span class="chip ' + pstat.cls + '"><span class="dot"></span>' + per.label + '</span>' +
                 scope.chips.map(function (c) { return '<span class="badge badge-brand dt-bm">' + esc(c) + '</span>'; }).join('') +
+                (scope.loc ? '<span class="badge badge-neutral dt-bm">' + esc(scope.loc) + '</span>' : '') +
+                '<span class="dt-infowrap">' +
+                  '<button type="button" class="dt-info" aria-label="Keterangan" aria-describedby="dtNote">' + ICON.infoFill + '</button>' +
+                  '<span class="dt-infotip" id="dtNote" role="tooltip">' + esc(scope.note) + '</span>' +
+                '</span>' +
               '</div>' +
-              '<span class="dt-desc">' + esc(scope.sub) + '</span>' +
             '</div>' +
             '<div class="ctarow dt-acts">' + dl + settleBtn + '</div>' +
           '</div>' +
@@ -620,7 +658,8 @@
   }
 
   function renderTable() {
-    const src = byOrder() ? toOrders(rows) : rows;
+    const shown = visible();
+    const src = sorted(byOrder() ? toOrders(shown) : shown);
     if (page > pageCountOf()) page = pageCountOf();
     const start = (page - 1) * PAGE;
     const slice = src.slice(start, start + PAGE);
@@ -671,12 +710,14 @@
             '</div></div>' +
           // filter/sort as secondary icon buttons, the guide, then Download (primary)
           '<div class="tr"><div class="icon-group">' +
-            '<button class="ibtn" title="Filters">' + ICON.filter + '</button>' +
-            '<button class="ibtn" title="Sort">' + ICON.sort + '</button>' +
+            '<button class="ibtn" data-ftb="tx:add" title="Filters">' + ICON.filter + '</button>' +
+            '<button class="ibtn" data-ftb="tx:sort" title="Sort">' + ICON.sort + '</button>' +
           '</div>' +
           helpBtn() +
           '<button class="btn btn-sm btn-primary">' + ICON.dl + 'Download</button></div>' +
         '</div>' +
+        // Figma: the Toolbar Filter belongs to the Section Header, above the callout.
+        '<div class="tbl-chips">' + FToolbar.markup('tx', { fields: tbFields(), sortFields: tbSortFields(), filters: tb.filters, sorts: tb.sorts }) + '</div>' +
         (byOrder() || !tracksSettlement ? ''
           : '<div class="tbl-callout"><div class="callout">' + ICON.info +
             '<div class="body"><div class="t">Tampilan per tes</div>' +
@@ -685,12 +726,6 @@
             'tampilan ini. Dialognya tetap memilih per order. Beralih ke ' +
             '<strong>Per Order</strong> bila ingin memilih atau mengecualikan satu per satu.' +
             '</div></div></div></div>') +
-        '<div class="tbl-chips"><div class="chips-l">' +
-          ['Periode: ' + per.label].concat(scope.chips).map(function (c) {
-            return '<button class="fpill">' + esc(c) + ' ' + ICON.chevD + '</button>';
-          }).join('') +
-          '<button class="fpill ghost">' + ICON.plus + 'Add Filter</button>' +
-        '</div><button class="reset-btn">Reset</button></div>' +
         '<div class="tbl-scroll"><table class="t2" style="min-width:' + MINW + 'px">' +
           '<colgroup>' + COLS.map(function (c) { return '<col style="width:' + c.w + 'px">'; }).join('') + '</colgroup>' +
           '<thead><tr>' + COLS.map(function (c) {
@@ -713,6 +748,13 @@
       b.onclick = function () { page = +b.dataset.page; renderTable(); };
     });
   }
+
+  document.addEventListener('ftoolbar-change', function (e) {
+    if (e.detail.id !== 'tx') return;
+    tb = { filters: e.detail.filters, sorts: e.detail.sorts };
+    page = 1;
+    renderTable();
+  });
 
   document.addEventListener('fsel-change', function (e) {
     const d = e.detail;
