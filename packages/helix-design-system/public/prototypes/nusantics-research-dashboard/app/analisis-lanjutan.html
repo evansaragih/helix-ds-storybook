@@ -140,6 +140,14 @@
   .sort-row .select { width: 144px; flex-shrink: 0; }
   .sort-row .select.dir { width: 106px; }
   .sort-row .tgl-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; height: 24px; padding: 0 2px 0 4px; border-radius: 8px; font-size: 13px; letter-spacing: -.01px; color: var(--text-subtle); white-space: nowrap; }
+  /* DS Switch (Size sm, Content Label): switch on the left, label on the right, no box (PCoA > Ellipse) */
+  .tgl-field { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0; border-radius: 8px; font-size: 13px; letter-spacing: -.01px; color: var(--text); text-align: left; }
+  .tgl-field .tgl { position: relative; width: 32px; height: 18px; flex-shrink: 0; border-radius: 9999px; background: #d7d7d7; transition: background .15s; }
+  .tgl-field .tgl::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s; }
+  .tgl-field[aria-checked="true"] .tgl { background: var(--brand); }
+  .tgl-field[aria-checked="true"] .tgl::after { transform: translateX(14px); }
+  .tgl-field:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .tgl-field .tgl, .tgl-field .tgl::after { transition: none; } }
   .sort-row .tgl-wrap:hover { background: var(--panel); }
   .sort-row .tgl-wrap:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
   .sort-row .tgl { position: relative; width: 32px; height: 18px; flex-shrink: 0; border-radius: 9999px; background: #d7d7d7; transition: background .15s; }
@@ -165,6 +173,7 @@
   .dl-btn svg { width: 14px; height: 14px; }
   .dl-btn.primary { background: var(--brand-subtle); border-color: transparent; color: var(--brand); box-shadow: 0 1px 4px rgba(245,126,32,.15), inset 0 1px 0 rgba(255,255,255,.4); }
   .dl-btn:hover { filter: brightness(.97); }
+  .dl-btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
 
   /* chart column */
   .chart-col { flex: 1; min-width: 0; background: var(--panel); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; position: relative; min-height: 0; }
@@ -423,6 +432,10 @@
   .sl:active::-webkit-slider-thumb { background: #b35001; border-color: #b35001; }
   .sl:active::-webkit-slider-runnable-track { background: linear-gradient(to right, #b35001 var(--p), #d7d7d7 var(--p)); }
   .sl:active::-moz-range-thumb { background: #b35001; border-color: #b35001; }
+  .flag { display: inline-grid; width: 20px; height: 20px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+  .flag svg { width: 100%; height: 100%; display: block; }
+  .sel-trigger .flag { margin-right: 8px; }
+  .lang-in { display: flex; align-items: center; gap: 8px; }
   .pal-sw { display: flex; flex-shrink: 0; margin-right: 0; }
   .pal-sw i { width: 24px; height: 28px; display: block; }
   .sel-trigger .pal-sw { margin-left: auto; align-self: stretch; padding: 3px 0; }
@@ -441,8 +454,8 @@
   .ratio-opt { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 36px; padding: 0 12px; border-radius: 6px; font-size: 13px; letter-spacing: -.01px; color: var(--text); text-align: left; }
   .ratio-opt:hover, .ratio-opt:focus-visible { background: var(--panel); outline: none; }
   .ratio-opt[aria-checked="true"] { color: var(--brand); font-weight: 500; }
-  .ratio-opt svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
-  .ratio-opt[aria-checked="true"] svg { visibility: visible; }
+  .ratio-opt > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+  .ratio-opt[aria-checked="true"] > svg { visibility: visible; }
   .ratio-custom { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 8px 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 13px; letter-spacing: -.01px; color: var(--text); text-align: left; }
   .ratio-custom span { flex: 1; }
   .ratio-custom img { width: 16px; height: 16px; }
@@ -481,6 +494,13 @@
   .btn-md.primary { background: var(--brand); border-color: var(--brand-pressed); color: #fff; box-shadow: 0 1px 4px rgba(245,126,32,.15), inset 0 1px 0 rgba(255,255,255,.4); }
   .btn-md.primary:hover { background: var(--brand-hover); }
   .btn-md:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-md.block { width: 100%; flex-shrink: 0; }
+  .btn-md[hidden] { display: none; }
+  .callout { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; background: #fef5e7; flex-shrink: 0; }
+  .callout[hidden] { display: none; }
+  .callout-ic { width: 26px; height: 26px; flex: none; border-radius: 50%; background: #f59e0b; display: grid; place-items: center; }
+  .callout-ic svg { fill: #fff; }
+  .callout p { flex: 1; min-width: 0; font-size: 13px; line-height: 19.2px; letter-spacing: -.01px; color: var(--muted); }
 
   /* Download image dialog (Figma: "Unduh Gambar") */
   .idlg { width: 860px; }
@@ -493,8 +513,8 @@
   .idlg-sel > button { width: 100%; height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 2px rgba(89,89,90,.15); font-size: 13px; letter-spacing: -.01px; color: var(--text); text-align: left; transition: border-color .15s, box-shadow .15s; }
   .idlg-sel > button:hover { border-color: var(--border-strong); }
   .idlg-sel > button:focus-visible, .idlg-sel > button[aria-expanded="true"] { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(245,126,32,.15); }
-  .idlg-sel > button svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
-  .idlg-sel > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .idlg-sel > button > svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+  .idlg-sel > button[aria-expanded="true"] > svg { transform: rotate(180deg); }
   .idlg-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 8px rgba(89,89,90,.15), 0 12px 24px rgba(89,89,90,.15); animation: idlg-pop .16s cubic-bezier(.16,1,.3,1) backwards; list-style: none; }
   .idlg-list[hidden] { display: none; }
   .idlg-list:focus-visible { outline: none; }
@@ -773,7 +793,7 @@
               <div class="select"><select id="pcShape"><option value="" selected>-none-</option><option>group</option><option>timepoint</option><option>subject_id</option><option>site</option><option>sex</option></select></div></div>
             <div class="field"><div class="label-row"><label for="pcEllipse">Ellipse</label>
               <button class="info-btn" id="pcEllInfo" type="button" aria-label="About the ellipse" aria-describedby="pcEllTip" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div>
-              <div class="select"><select id="pcEllipse"><option value="off" selected>Off</option><option value="95">95% confidence interval</option></select></div>
+              <button class="tgl-field" id="pcEllipse" type="button" role="switch" aria-checked="false"><span class="tgl" aria-hidden="true"></span><span class="tgl-lbl">95% confidence interval</span></button>
               <div class="tip-detail sm" id="pcEllTip" role="tooltip" hidden>
                 <p class="tt-title">Ellipse</p>
                 <p>Drawn per color group, like ggplot2's stat_ellipse (type "norm").</p>
@@ -817,6 +837,8 @@
                 <p class="tt-title">Covariates</p>
                 <p>Select metadata columns to test. Each is tested after accounting for all others.</p>
                 <span class="tt-arrow" aria-hidden="true"></span></div></div>
+            <div class="callout" id="permStale" role="status" hidden><span class="callout-ic" aria-hidden="true"><svg viewBox="0 0 14 14" width="14" height="14"><path d="M12.3489 8.98096L8.90024 3.23279C8.44757 2.47854 7.75516 2.04688 6.99916 2.04688C6.24316 2.04688 5.55074 2.47854 5.09807 3.23162L1.64941 8.98096C1.19091 9.74454 1.14074 10.5589 1.51232 11.2151C1.88332 11.872 2.60782 12.2488 3.49916 12.2488H10.4992C11.3905 12.2488 12.115 11.872 12.486 11.2157C12.8576 10.5595 12.8074 9.74512 12.3489 8.98096ZM6.99916 10.2357C6.50099 10.2357 6.09499 9.83029 6.09499 9.33212C6.09499 8.83337 6.5004 8.42738 6.99916 8.42738C7.4979 8.42738 7.90332 8.83337 7.90332 9.33212C7.90332 9.83029 7.49732 10.2357 6.99916 10.2357ZM7.95174 5.90504C7.94532 5.92313 7.13449 7.92804 7.13449 7.92804C7.11232 7.98288 7.05866 8.01904 6.99974 8.01904C6.94082 8.01904 6.88716 7.98288 6.86499 7.92804L6.05357 5.92254C6.00107 5.78662 5.97832 5.66412 5.97832 5.54046C5.97832 4.97754 6.43624 4.51963 6.99916 4.51963C7.56207 4.51963 8.01999 4.97754 8.01999 5.54046C8.01999 5.66412 7.99724 5.78663 7.95174 5.90504Z"/></svg></span><p>Settings changed, re-run to update</p></div>
+            <button class="btn-md primary block" id="permRun" type="button" hidden>Run PERMANOVA</button>
           </div>
           <div class="side-actions">
             <button class="dl-btn primary js-dl-img" type="button" aria-haspopup="dialog"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Image</button>
@@ -907,7 +929,7 @@
   <div class="mpop-list" id="permCov" role="group" aria-labelledby="permCovLabel"></div>
   <div class="mpop-foot">
     <button class="btn-xs dark" id="permReset" type="button">Reset</button>
-    <span class="mpop-foot-r"><button class="btn-xs" id="permAll" type="button">Pilih semua</button><button class="btn-xs primary" id="permRun" type="button">Run PERMANOVA</button></span>
+    <span class="mpop-foot-r"><button class="btn-xs" id="permAll" type="button">Pilih semua</button></span>
   </div>
 </div>
 <div class="toastr" id="toastr" hidden aria-label="Notification"><div class="toast" id="toastBox"></div></div>
@@ -927,11 +949,15 @@
 <div class="adlg-scrim" id="imgScrim" hidden>
   <div class="adlg idlg" role="dialog" aria-modal="true" aria-labelledby="imgTitle" aria-describedby="imgDesc">
     <div class="adlg-head">
-      <div class="ad-lead"><div class="ad-text"><h3 id="imgTitle">Download Image</h3><p id="imgDesc">Set the format, background, resolution, and file name before downloading.</p></div></div>
+      <div class="ad-lead"><div class="ad-text"><h3 id="imgTitle">Download Image</h3><p id="imgDesc">Set the format, chart language, background, resolution, and file name before downloading.</p></div></div>
       <button class="ad-x" id="imgX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="idlg-body">
       <div class="idlg-col">
+        <div class="idlg-f idlg-sel"><span class="idlg-l" id="imgLangL">Chart language</span>
+          <button id="imgLang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="imgLangL imgLangV"><span class="lang-in" id="imgLangV"></span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="idlg-list" id="imgLangList" role="listbox" aria-labelledby="imgLangL" tabindex="-1" hidden></ul>
+        </div>
         <div class="idlg-f idlg-sel"><span class="idlg-l" id="imgFmtL">Format</span>
           <button id="imgFmt" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="imgFmtL imgFmtV"><span id="imgFmtV"></span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
           <ul class="idlg-list" id="imgFmtList" role="listbox" aria-labelledby="imgFmtL" tabindex="-1" hidden></ul>
@@ -956,6 +982,9 @@
   <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetDesc">
     <div class="sheet-head"><div class="sheet-ttl"><h3 id="sheetTitle">Display Settings</h3><p id="sheetDesc">Adjust the chart orientation and display size.</p></div><button class="ad-x" id="sheetX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="sheet-body">
+      <div class="field"><span class="lbl" id="vLangLbl">Chart language</span>
+        <div class="select"><button class="sel-trigger" id="vLangBtn" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vLangLbl"><span class="flag" id="vLangFlag"></span><span class="sel-val"></span><img src="assets/ic-chev-select.svg" alt=""></button></div>
+        <div class="sheet-pop" id="vLangPop" role="listbox" aria-labelledby="vLangLbl" hidden></div></div>
       <div class="field" data-tabs="taxa"><label for="vOrient">Orientation</label><div class="select"><select id="vOrient"><option value="vertical" selected>Vertical</option><option value="horizontal">Horizontal</option></select></div></div>
       <div class="field" data-tabs="taxa"><label for="vDom">Dominant taxa at</label><div class="select"><select id="vDom"><option value="top" selected>Top</option><option value="bottom">Bottom</option></select></div></div>
       <div class="field" data-tabs="taxa"><span class="lbl" id="vBwLbl">Bar width</span>
@@ -1261,8 +1290,8 @@
   const palColors = (key) => { const b = palOf(key).base; return key === 'default' ? COLORS : Array.from({ length: COLORS.length }, (_, i) => mixHex(b[i % b.length], [0, -0.22, 0.24, -0.4][Math.floor(i / b.length) % 4])); };
   const mixHex = (h, t) => { const to = t < 0 ? 0 : 255, k = Math.abs(t), c = [1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + to * k)); return '#' + c.map((x) => x.toString(16).padStart(2, '0')).join(''); };
   const RATIOS = ['16:9', '4:3', '3:2', '1:1', '2:3'];
-  const view = { orient: 'vertical', dom: 'top', barw: 30, gap: 2, legend: 'right', palette: 'default', ratio: '16:9', w: 800, h: 450 };
-  const mkView = () => ({ palette: 'default', ratio: '16:9', w: 800, h: 450, legend: 'right', xr: null, yr: null });   // xr / yr: null = auto, else { min, max }
+  const view = { lang: 'id', orient: 'vertical', dom: 'top', barw: 30, gap: 2, legend: 'right', palette: 'default', ratio: '16:9', w: 800, h: 450 };   // lang: language of the chart text (axes, titles, tooltips), independent of the app language
+  const mkView = () => ({ lang: 'id', palette: 'default', ratio: '16:9', w: 800, h: 450, legend: 'right', xr: null, yr: null });   // xr / yr: null = auto, else { min, max }
   const rareView = mkView();   // Rarefaction Curve display settings
   const tabViews = { taxa: view, rare: rareView, alpha: mkView(), pcoa: mkView(), perm: mkView(), upgma: mkView() };   // per-tab "Display settings"
   // chart size from a view: a preset ratio follows the available width, Custom is a fixed W x H
@@ -1595,7 +1624,7 @@
     'No samples match': 'Tidak ada sampel yang cocok', 'The current metadata filter excludes every sample. Adjust or reset the filter.': 'Filter metadata saat ini mengecualikan semua sampel. Ubah atau reset filter.', 'Reset filters': 'Reset filter',
     'Search values': 'Cari nilai', 'Search filters': 'Cari filter', 'No results found': 'Tidak ada hasil', 'Your search did not match any results. Please try again.': 'Pencarian Anda tidak cocok dengan hasil apa pun. Silakan coba lagi.',
     'All filters in use': 'Semua filter sedang dipakai', 'Sort': 'Urutkan', 'Drag to reorder': 'Seret untuk mengurutkan', 'Sort A→Z': 'Urut A→Z', 'Sort Z→A': 'Urut Z→A', 'Clear all sorts': 'Hapus semua urutan',
-    'Select covariates and run': 'Pilih kovariat lalu jalankan', 'Select covariates': 'Pilih kovariat', 'Select at least one covariate.': 'Pilih minimal satu kovariat.',
+    'Settings changed, re-run to update': 'Pengaturan berubah, jalankan ulang untuk memperbarui', 'Select covariates and run': 'Pilih kovariat lalu jalankan', 'Select covariates': 'Pilih kovariat', 'Select at least one covariate.': 'Pilih minimal satu kovariat.',
     'No PERMANOVA results': 'Belum ada hasil PERMANOVA', 'Select covariates, then run PERMANOVA to see the variance explained per covariate.': 'Pilih kovariat, lalu jalankan PERMANOVA untuk melihat varians yang dijelaskan tiap kovariat.',
     'Not enough groups': 'Grup tidak cukup', 'Fewer than 2 groups remain after filtering — nothing left to compare. Loosen a filter and try again.': 'Kurang dari 2 grup tersisa setelah difilter — tidak ada yang bisa dibandingkan. Longgarkan filter lalu coba lagi.',
     'Some comparisons were skipped': 'Beberapa perbandingan dilewati', 'View details': 'Lihat detail',
@@ -1603,7 +1632,7 @@
     'Not enough samples in one or both groups.': 'Sampel tidak cukup di satu atau kedua grup.', 'Fewer than 2 matched subjects between groups.': 'Kurang dari 2 subjek yang cocok antar grup.',
     'Could not compute paired test (all differences zero).': 'Uji berpasangan tidak dapat dihitung (semua selisih nol).',
     'Wilcoxon rank-sum': 'Wilcoxon rank-sum', 'Wilcoxon signed-rank': 'Wilcoxon signed-rank',
-    'Display Settings': 'Pengaturan Tampilan', 'Adjust the chart orientation and display size.': 'Sesuaikan orientasi dan ukuran tampilan chart.',
+    'Display Settings': 'Pengaturan Tampilan', 'Chart language': 'Bahasa chart', 'Others': 'Lainnya', 'not significant': 'tidak signifikan', 'Adjust the chart orientation and display size.': 'Sesuaikan orientasi dan ukuran tampilan chart.',
     'Orientation': 'Orientasi', 'Vertical': 'Vertikal', 'Horizontal': 'Horizontal', 'Dominant taxa at': 'Taksa Dominan di', 'Top': 'Atas', 'Bottom': 'Bawah',
     'Version': 'Versi', 'Apply': 'Terapkan', 'Minimum abundance': 'Kelimpahan minimum', 'About the minimum abundance': 'Tentang kelimpahan minimum', 'Taxa that don\'t reach this value in any sample are grouped into "Other".': 'Taksa yang tidak mencapai nilai ini di sampel mana pun digabung ke "Other".', 'X range (PC1)': 'Rentang X (PC1)', 'Y range (PC2)': 'Rentang Y (PC2)', 'Auto': 'Otomatis', 'Custom': 'Kustom', 'Adjust the chart colors and display size.': 'Sesuaikan warna dan ukuran tampilan chart.', 'About this metric': 'Tentang metrik ini', 'About the ellipse': 'Tentang elips', 'About the covariates': 'Tentang kovariat', 'Couldn\'t load Taxa Bar Plot': 'Gagal memuat Taxa Bar Plot', 'No taxa have non-zero abundance at this rank after the current metadata filter is applied.': 'Tidak ada taksa dengan kelimpahan bukan nol pada peringkat ini setelah filter metadata saat ini diterapkan.',
     'Retry': 'Coba lagi', 'Error failed': 'Gagal', 'Failed to load': 'Gagal dimuat', 'Close notification': 'Tutup notifikasi', 'Loading Taxa Bar Plot': 'Memuat Taxa Bar Plot', 'Fetching the abundance matrix…': 'Mengambil matriks kelimpahan…',
@@ -1613,6 +1642,7 @@
   const ID_PATTERNS = [
     [/^Custom: (-?[\d.]+) – (-?[\d.]+)$/, (m) => `Kustom: ${m[1]} – ${m[2]}`],
     [/^Custom: (\d+) x (\d+)$/, (m) => `Kustom: ${m[1]} x ${m[2]}`],
+    [/^Others · (.+)$/, (m) => `Lainnya · ${m[1]}`],
     [/^(\d+) samples?$/, (m) => `${m[1]} sampel`], [/^(\d+) taxa · Other ([\d.]+)%$/, (m) => `${m[1]} taksa · Lainnya ${m[2]}%`],
     [/^Grouped by (.+)$/, (m) => `Dikelompokkan menurut ${m[1]}`], [/^Metric: (.+)$/, (m) => `Metrik: ${m[1]}`], [/^(\d+) permutations$/, (m) => `${m[1]} permutasi`],
     [/^(\d+) samples · (\d+) covariates? selected$/, (m) => `${m[1]} sampel · ${m[2]} kovariat dipilih`],
@@ -1633,7 +1663,7 @@
   }
   Object.assign(ID_PHRASES, {   // download image dialog
     'Search genus, species group, or member': 'Cari genus, grup spesies, atau anggota', 'Search species groups': 'Cari grup spesies', 'No matching species groups': 'Tidak ada grup spesies yang cocok',
-    'Image': 'Gambar', 'Download Image': 'Unduh Gambar', 'Set the format, background, resolution, and file name before downloading.': 'Atur format, latar, resolusi, dan nama file sebelum mengunduh.',
+    'Image': 'Gambar', 'Download Image': 'Unduh Gambar', 'Set the format, chart language, background, resolution, and file name before downloading.': 'Atur format, bahasa chart, latar, resolusi, dan nama file sebelum mengunduh.',
     'Format': 'Format', 'Background': 'Latar Belakang', 'Transparent': 'Transparan', 'White': 'Putih', 'Resolution': 'Resolusi', 'File Name': 'Nama File', 'Preview': 'Preview',
     'Cancel': 'Batal', 'Download': 'Unduh',
     'PNG (transparent, lossless)': 'PNG (transparan, lossless)', 'JPEG (solid background, small size)': 'JPEG (latar solid, ukuran kecil)',
@@ -1641,12 +1671,32 @@
     'No chart to download': 'Tidak ada grafik untuk diunduh', 'Open a tab that shows a plot first, then try again.': 'Buka tab yang menampilkan plot terlebih dahulu, lalu coba lagi.',
     'Download failed': 'Unduhan gagal', 'The image could not be created in this format or size. Try another format or a lower resolution.': 'Gambar tidak dapat dibuat dalam format atau ukuran ini. Coba format lain atau resolusi lebih rendah.'
   });
+  // Plot text (axes, titles, tooltips inside the chart SVG) follows each tab's "Chart language" setting, not the app language:
+  // the body localiser leaves chart SVGs alone and chartLocalize() translates every freshly drawn plot when its tab is set to Indonesian.
+  const CHART_BODY = { rareBody: 'rare', taxaBody: 'taxa', alBody: 'alpha', pcBody: 'pcoa', permBody: 'perm', upBody: 'upgma' };
+  const CHART_SVG = Object.keys(CHART_BODY).map((id) => `#${id} svg`).concat('#taxaBody .taxa').join(', ');   // plots are SVG, except Taxa Bar Plot (HTML)
+  const inChartSvg = (n) => { const e = n.nodeType === 1 ? n : n.parentNode; return !!(e && e.closest && e.closest(CHART_SVG)); };
+  function chartLocalize(svg) {
+    const body = svg.closest('.chart-body'), v = body && tabViews[CHART_BODY[body.id]];
+    if (!v || v.lang !== 'id') return;
+    const attrs = (el) => { for (const a of LOC_ATTRS) { const cur = el.getAttribute(a); if (!cur) continue; const t = trPhrase(cur); if (t !== cur) el.setAttribute(a, t); } };
+    attrs(svg);
+    const w = document.createTreeWalker(svg, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.nodeType === 3) { const t = trPhrase(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } else attrs(n); }
+  }
+  const chartObs = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => {
+    if (n.nodeType !== 1) return;
+    (n.matches('svg, .taxa') ? [n] : n.closest('svg, .taxa') ? [n.closest('svg, .taxa')] : [...n.querySelectorAll('svg, .taxa')]).forEach(chartLocalize);
+  })));
+  Object.keys(CHART_BODY).forEach((id) => { const el = document.getElementById(id); if (el) { chartObs.observe(el, { childList: true, subtree: true }); el.querySelectorAll('svg, .taxa').forEach(chartLocalize); } });
   function locText(n) {
+    if (inChartSvg(n)) return;
     const par = n.parentNode; if (!par || /^(SCRIPT|STYLE|TEXTAREA)$/.test(par.nodeName) || (par.nodeName === 'OPTION' && !par.hasAttribute('value'))) return;
     const cur = n.nodeValue; if (n.__id === cur) return;
     const t = trPhrase(cur); if (t !== cur) { n.__en = cur; n.__id = t; n.nodeValue = t; }
   }
   function locAttrs(el) {
+    if (inChartSvg(el)) return;
     for (const a of LOC_ATTRS) {
       const cur = el.getAttribute && el.getAttribute(a); if (!cur) continue;
       if (el.__idA && el.__idA[a] === cur) continue;
@@ -1663,6 +1713,7 @@
   function unlocTree() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (inChartSvg(n)) continue;
       if (n.nodeType === 3) { if (n.__en !== undefined && n.nodeValue === n.__id) n.nodeValue = n.__en; delete n.__en; delete n.__id; }
       else if (n.__enA) { for (const a in n.__enA) if (n.getAttribute(a) === n.__idA[a]) n.setAttribute(a, n.__enA[a]); delete n.__enA; delete n.__idA; }
     }
@@ -1692,7 +1743,7 @@
     svg:  { mime: 'image/svg+xml', ext: 'svg',  label: 'SVG (vector, always sharp)',           alpha: true,  vector: true },
   };
   const IMG_NAMES = { rare: 'rarefaction-curve', taxa: 'taxa-bar-plot', alpha: 'alpha-diversity', pcoa: 'pcoa', upgma: 'upgma', perm: 'permanova' };
-  const imgScrim = $('#imgScrim'), imgState = { fmt: 'png', bg: 'transparent', res: 3, name: '', svg: null, opener: null, defName: 'plot' };
+  const imgScrim = $('#imgScrim'), imgState = { fmt: 'png', bg: 'transparent', res: 3, name: '', svg: null, opener: null, defName: 'plot', tab: '', lang: 'id', body: null };
   const imgEffBg = () => (imgState.fmt === 'jpeg' ? 'white' : imgState.bg);   // JPEG has no alpha channel
   const imgSafeName = () => (imgState.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').trim().replace(/^\.+|\.+$/g, '') || imgState.defName).slice(0, 80);
 
@@ -1722,18 +1773,34 @@
     }
     return { str: new XMLSerializer().serializeToString(clone), w, h };
   }
+  // The exported image can use a different chart language than the one on screen: render the plot once in that language, serialise it, then put the screen version back.
+  function imgFindSource(body) {
+    const svgs = body ? [...body.querySelectorAll('svg')].filter((v) => { const r = v.getBoundingClientRect(); return r.width > 120 && r.height > 80; }) : [];
+    svgs.sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return B.width * B.height - A.width * A.height; });
+    if (!svgs.length && body && body.firstElementChild && body.firstElementChild.matches('.taxa') && body.firstElementChild.getBoundingClientRect().height > 80) svgs.push(body.firstElementChild);   // Taxa Bar Plot is HTML, not SVG
+    return svgs[0] || null;
+  }
+  function imgSer(bg) {
+    const v = tabViews[imgState.tab], draw = CHART_DRAW[imgState.tab];
+    if (!v || !draw || imgState.lang === v.lang) return imgSerialize(imgState.svg, bg);
+    const keep = v.lang; v.lang = imgState.lang; draw();
+    try { const src = imgFindSource(imgState.body); if (!src) return imgSerialize(imgState.svg, bg); chartLocalize(src); return imgSerialize(src, bg); }
+    finally { v.lang = keep; draw(); imgState.svg = imgFindSource(imgState.body) || imgState.svg; }
+  }
   const imgBytes = (n, l) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`).replace('.', l === 'id' ? ',' : '.');
   function imgPaint() {
     const f = IMG_FMT[imgState.fmt], bg = imgEffBg();
     $('#imgFmtV').textContent = L(f.label);
     $('#imgExt').textContent = '.' + f.ext;
     document.querySelectorAll('#imgFmtList li').forEach((li) => { li.setAttribute('aria-selected', li.dataset.v === imgState.fmt); });
+    $('#imgLangV').innerHTML = `<span class="flag">${FLAGS[imgState.lang]}</span>${LANGS[imgState.lang]}`;
+    document.querySelectorAll('#imgLangList li').forEach((li) => { li.setAttribute('aria-selected', li.dataset.v === imgState.lang); });
     document.querySelectorAll('#imgBg button').forEach((b) => { b.setAttribute('aria-checked', b.dataset.v === bg); b.tabIndex = b.dataset.v === bg ? 0 : -1; b.disabled = b.dataset.v === 'transparent' && !f.alpha; });
     document.querySelectorAll('#imgRes button').forEach((b) => { b.setAttribute('aria-checked', +b.dataset.v === imgState.res); b.tabIndex = +b.dataset.v === imgState.res ? 0 : -1; b.disabled = !!f.vector; });
     $('#imgChip').textContent = L(bg === 'white' ? 'White' : 'Transparent');
     const prev = $('#imgPrev'), img = $('#imgPrevImg');
     if (imgState.svg) {
-      const o = imgSerialize(imgState.svg, bg); imgState.ser = o;
+      const o = imgSer(bg); imgState.ser = o;
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(o.str); prev.classList.remove('is-empty');
       const bytes = f.vector ? new Blob([o.str]).size : o.w * o.h * imgState.res * imgState.res * f.bpp * (bg === 'white' && imgState.fmt === 'png' ? .9 : 1);
       $('#imgSize').textContent = '~' + imgBytes(bytes, lang);
@@ -1741,21 +1808,28 @@
     $('#imgSizer').dataset.v = $('#imgName').value;
   }
   function imgBuildList() {
+    $('#imgLangList').innerHTML = Object.keys(LANGS).map((k) => `<li role="option" id="imgLangOpt-${k}" data-v="${k}"><span class="lang-in"><span class="flag">${FLAGS[k]}</span>${LANGS[k]}</span></li>`).join('');
     $('#imgFmtList').innerHTML = Object.entries(IMG_FMT).map(([k, f]) => `<li role="option" id="imgOpt-${k}" data-v="${k}">${esc(L(f.label))}</li>`).join('');
   }
-  function imgFmtOpen(open, hot) {
-    const list = $('#imgFmtList'), btn = $('#imgFmt'); list.hidden = !open; btn.setAttribute('aria-expanded', open);
-    if (open) { const items = [...list.children], i = Math.max(0, items.findIndex((li) => li.dataset.v === (hot || imgState.fmt))); items.forEach((li, j) => li.classList.toggle('is-hot', j === i)); btn.setAttribute('aria-activedescendant', items[i].id); list.focus(); }
-    else { btn.removeAttribute('aria-activedescendant'); }
+  // two listbox dropdowns share one implementation: Chart language and Format (only one is open at a time)
+  const IMG_DD = {
+    lang: { btn: '#imgLang', list: '#imgLangList', cur: () => imgState.lang, set: (v) => { imgState.lang = v; } },
+    fmt:  { btn: '#imgFmt',  list: '#imgFmtList',  cur: () => imgState.fmt,  set: (v) => { imgState.fmt = v; } },
+  };
+  function imgDdOpen(key, open, hot) {
+    Object.entries(IMG_DD).forEach(([k, d]) => { if (open && k === key) return; $(d.list).hidden = true; $(d.btn).setAttribute('aria-expanded', 'false'); $(d.btn).removeAttribute('aria-activedescendant'); });
+    if (!open) return;
+    const d = IMG_DD[key], list = $(d.list), btn = $(d.btn); list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const items = [...list.children], i = Math.max(0, items.findIndex((li) => li.dataset.v === (hot || d.cur())));
+    items.forEach((li, j) => li.classList.toggle('is-hot', j === i)); btn.setAttribute('aria-activedescendant', items[i].id); list.focus();
   }
-  function imgPick(k) { imgState.fmt = k; imgFmtOpen(false); $('#imgFmt').focus(); imgPaint(); }
+  const imgFmtOpen = (open) => imgDdOpen('fmt', open);   // closing always closes both
+  function imgPick(key, v) { IMG_DD[key].set(v); imgDdOpen(key, false); $(IMG_DD[key].btn).focus(); imgPaint(); }
   function openImgDlg(btn) {
     const panel = btn.closest('.tab-panel'), id = panel ? panel.id.replace('panel-', '') : '', body = panel && panel.querySelector('.chart-body');
-    const svgs = body ? [...body.querySelectorAll('svg')].filter((v) => { const r = v.getBoundingClientRect(); return r.width > 120 && r.height > 80; }) : [];
-    svgs.sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return B.width * B.height - A.width * A.height; });
-    if (!svgs.length && body && body.firstElementChild && body.firstElementChild.matches('.taxa') && body.firstElementChild.getBoundingClientRect().height > 80) svgs.push(body.firstElementChild);   // Taxa Bar Plot is HTML, not SVG
-    if (!svgs.length) { return showToast({ title: L('No chart to download'), text: L('Open a tab that shows a plot first, then try again.') }); }
-    Object.assign(imgState, { svg: svgs[0], opener: btn, defName: IMG_NAMES[id] || id || 'plot' }); imgState.name = imgState.defName;
+    const src = imgFindSource(body);
+    if (!src) { return showToast({ title: L('No chart to download'), text: L('Open a tab that shows a plot first, then try again.') }); }
+    Object.assign(imgState, { svg: src, body, tab: id, lang: (tabViews[id] || {}).lang || 'id', opener: btn, defName: IMG_NAMES[id] || id || 'plot' }); imgState.name = imgState.defName;
     $('#imgName').value = imgState.name; imgBuildList(); imgFmtOpen(false);
     imgScrim.hidden = false; imgScrim.classList.add('idlg-scrim-in'); closeNav(null); imgPaint(); $('#imgFmt').focus();
   }
@@ -1764,7 +1838,7 @@
     const o = imgState.opener; imgState.opener = null; if (o && o.focus) o.focus();
   }
   async function imgDownload() {
-    const f = IMG_FMT[imgState.fmt], bg = imgEffBg(), o = imgSerialize(imgState.svg, bg), file = `${imgSafeName()}.${f.ext}`;
+    const f = IMG_FMT[imgState.fmt], bg = imgEffBg(), o = imgSer(bg), file = `${imgSafeName()}.${f.ext}`;
     let blob;
     try {
       if (f.vector) blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + o.str], { type: f.mime });
@@ -1784,10 +1858,11 @@
   document.addEventListener('click', (e) => { const b = e.target.closest('.js-dl-img'); if (b) { e.stopPropagation(); openImgDlg(b); } });
   imgScrim.addEventListener('click', (e) => {
     e.stopPropagation();
-    const li = e.target.closest('#imgFmtList li'), seg = e.target.closest('#imgBg button, #imgRes button');
-    if (li) return imgPick(li.dataset.v);
-    if (e.target.closest('#imgFmt')) return imgFmtOpen($('#imgFmtList').hidden);
-    if (!e.target.closest('#imgFmtList')) imgFmtOpen(false);
+    const li = e.target.closest('.idlg-list li'), seg = e.target.closest('#imgBg button, #imgRes button');
+    if (li) return imgPick(li.parentNode.id === 'imgLangList' ? 'lang' : 'fmt', li.dataset.v);
+    const ddBtn = e.target.closest('#imgLang, #imgFmt');
+    if (ddBtn) { const k = ddBtn.id === 'imgLang' ? 'lang' : 'fmt'; return imgDdOpen(k, $(IMG_DD[k].list).hidden); }
+    if (!e.target.closest('.idlg-list')) imgFmtOpen(false);
     if (seg && !seg.disabled) { if (seg.parentNode.id === 'imgBg') imgState.bg = seg.dataset.v; else imgState.res = +seg.dataset.v; return imgPaint(); }
     if (e.target.closest('#imgNameBox')) $('#imgName').focus();
     if (e.target === imgScrim || e.target.closest('#imgX, #imgCancel')) closeImgDlg();
@@ -1796,14 +1871,15 @@
   $('#imgName').addEventListener('input', (e) => { imgState.name = e.target.value; $('#imgSizer').dataset.v = e.target.value; });
   $('#imgName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); imgDownload(); } });
   imgScrim.addEventListener('keydown', (e) => {
-    const list = $('#imgFmtList'), open = !list.hidden;
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (open) { imgFmtOpen(false); $('#imgFmt').focus(); } else closeImgDlg(); return; }
-    if (open || (e.target.id === 'imgFmt' && /^(ArrowDown|ArrowUp)$/.test(e.key))) {
-      const items = [...list.children]; let i = items.findIndex((li) => li.classList.contains('is-hot')); if (i < 0) i = items.findIndex((li) => li.dataset.v === imgState.fmt);
-      if (!open) { e.preventDefault(); return imgFmtOpen(true); }
-      if (/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)) { e.preventDefault(); i = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((li, j) => li.classList.toggle('is-hot', j === i)); $('#imgFmt').setAttribute('aria-activedescendant', items[i].id); return; }
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return imgPick(items[i].dataset.v); }
-      if (e.key === 'Tab') imgFmtOpen(false);
+    const openKey = Object.keys(IMG_DD).find((k) => !$(IMG_DD[k].list).hidden), open = Boolean(openKey);
+    const key = openKey || Object.keys(IMG_DD).find((k) => e.target.id === IMG_DD[k].btn.slice(1));
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (open) { imgDdOpen(null, false); $(IMG_DD[openKey].btn).focus(); } else closeImgDlg(); return; }
+    if (key && (open || /^(ArrowDown|ArrowUp)$/.test(e.key))) {
+      const d = IMG_DD[key], list = $(d.list), items = [...list.children]; let i = items.findIndex((li) => li.classList.contains('is-hot')); if (i < 0) i = items.findIndex((li) => li.dataset.v === d.cur());
+      if (!open) { e.preventDefault(); return imgDdOpen(key, true); }
+      if (/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)) { e.preventDefault(); i = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((li, j) => li.classList.toggle('is-hot', j === i)); $(d.btn).setAttribute('aria-activedescendant', items[i].id); return; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return imgPick(key, items[i].dataset.v); }
+      if (e.key === 'Tab') imgDdOpen(null, false);
     }
     const seg = e.target.closest && e.target.closest('.seg');
     if (seg && /^(ArrowRight|ArrowLeft)$/.test(e.key)) {   // radio-group arrows
@@ -1846,7 +1922,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePerm(); closeNav(null, true); closeSelect(); closePops(); closeDlg(); hideToast(); hideErrToast(); closeAlertDlg(); closeSheet(); } });
 
   // ── PERMANOVA (mock-data: mockPermanovaMeta / mockPermanova) ──
-  const permState = { view: 'empty', data: null, cache: {}, selected: new Set(), status: '' };
+  const permState = { view: 'empty', data: null, cache: {}, selected: new Set(), status: '', sig: '' };
   const sigLabel = (p) => (p <= 0.001 ? '(***)' : p <= 0.01 ? '(**)' : p <= 0.05 ? '(*)' : p <= 0.1 ? '(.)' : '(ns)');
   const permMeta = () => {
     const d = permState.data;
@@ -1872,7 +1948,7 @@
   }
   function paintPermRows() {
     permPop.querySelectorAll('[data-v]').forEach((o) => { const on = permState.selected.has(o.dataset.v); o.classList.toggle('checked', on); o.setAttribute('aria-checked', on); });
-    permSummary(); setPermStatus(); resetPerm();
+    permSummary(); onPermChange();
   }
   function buildPermCovariates() {
     const cols = window.MOCK.mockPermanovaMeta($('#permRank').value).meta_columns;
@@ -1884,10 +1960,18 @@
     const n = permState.selected.size;
     $('#permRun').disabled = !n;
   }
-  function resetPerm() { permState.view = 'empty'; permState.data = null; drawPerm(); updateMeta(); }
+  // The chart stays on screen when the inputs change; the warning callout asks for a re-run (signature of what was last run vs. what is selected now).
+  const permSig = () => [$('#permRank').value, $('#permDist').value, ...[...permState.selected].sort()].join('|');
+  // Callout + panel Run button only appear once a result exists and the inputs have changed since; the first run comes from the empty state.
+  const permStale = () => permState.view === 'chart' && permState.sig !== permSig();
+  // downloads are only valid for a result that matches the current inputs: disabled before the first run and while the inputs are out of date
+  function paintPermDl() { const off = permState.view !== 'chart' || permStale(); document.querySelectorAll('#panel-perm .side-actions .dl-btn').forEach((b) => { b.disabled = off; }); }
+  function paintPermStale() { const stale = permStale(); $('#permStale').hidden = !stale; $('#permRun').hidden = !stale; paintPermDl(); }
+  function onPermChange() { setPermStatus(); if (permState.view === 'empty') { drawPerm(); updateMeta(); } paintPermStale(); }
 
   function drawPerm() {
     const host = $('#permBody');
+    paintPermDl();
     if (permState.view === 'empty') {
       host.innerHTML = emptyHTML('No PERMANOVA results', 'Select covariates, then run PERMANOVA to see the variance explained per covariate.', { id: 'permEmptyRun', label: 'Run PERMANOVA', disabled: !permState.selected.size }, 'assets/permanova-illustration.svg');
       return;
@@ -1921,8 +2005,8 @@
       + `<text transform="translate(16 ${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">R² (variance explained)</text></svg>`;
   }
 
-  $('#permRank').addEventListener('change', () => { buildPermCovariates(); setPermStatus(); resetPerm(); });
-  $('#permDist').addEventListener('change', resetPerm);
+  $('#permRank').addEventListener('change', () => { buildPermCovariates(); onPermChange(); });
+  $('#permDist').addEventListener('change', onPermChange);
   $('#permCov').addEventListener('click', (e) => {
     const o = e.target.closest('[data-v]'); if (!o) return;
     const v = o.dataset.v, on = !permState.selected.has(v);
@@ -1941,13 +2025,13 @@
     if (!permState.selected.size) return;
     closePerm();
     const rank = $('#permRank').value, dist = $('#permDist').value, covs = [...permState.selected];
-    permState.view = 'loading'; $('#permRun').disabled = true;
+    permState.view = 'loading'; permState.sig = permSig(); $('#permRun').disabled = true; paintPermStale();
     drawPerm(); updateMeta();
     setTimeout(() => {
       const key = [rank, dist, ...covs].join('|');
       permState.cache[key] ||= window.MOCK.mockPermanova(rank, dist, covs);
       permState.data = { ...permState.cache[key], distance: dist };
-      permState.view = 'chart'; setPermStatus(); drawPerm(); updateMeta();
+      permState.view = 'chart'; setPermStatus(); drawPerm(); updateMeta(); paintPermStale();
     }, 700);
   });
   buildPermCovariates(); setPermStatus(); drawPerm();
@@ -2044,7 +2128,7 @@
   function drawPcoa() {
     const host = $('#pcBody'), rank = $('#pcRank').value, dist = $('#pcDist').value;
     const d = (pcCache[rank + dist] ||= window.MOCK.mockPcoa(rank, dist));
-    const PCc = palColors(tabViews.pcoa.palette), cv = $('#pcColor').value, sv = $('#pcShape').value, showEll = $('#pcEllipse').value === '95';
+    const PCc = palColors(tabViews.pcoa.palette), cv = $('#pcColor').value, sv = $('#pcShape').value, showEll = $('#pcEllipse').getAttribute('aria-checked') === 'true';
     const pts = d.coordinates.filter((r) => pcBar.passes(r.sample));
     pcN = pts.length;
     if (!pts.length) { host.innerHTML = emptyHTML('No samples match', 'The current metadata filter excludes every sample. Adjust or reset the filter.', { id: 'pcEmptyReset', label: 'Reset filters' }); updateMeta(); return; }
@@ -2088,7 +2172,8 @@
       + `<text transform="translate(16 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">PC2 (${d.variance_explained.PC2}%)</text></svg>`;
     updateMeta();
   }
-  ['pcRank', 'pcDist', 'pcColor', 'pcShape', 'pcEllipse'].forEach((id) => $('#' + id).addEventListener('change', drawPcoa));
+  ['pcRank', 'pcDist', 'pcColor', 'pcShape'].forEach((id) => $('#' + id).addEventListener('change', drawPcoa));
+  $('#pcEllipse').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); drawPcoa(); });
   $('#pcRefresh').addEventListener('click', drawPcoa);
   $('#pcBody').addEventListener('click', (e) => { if (e.target.closest('#pcEmptyReset')) pcBar.clearFilters(); });
   $('#pcBody').addEventListener('mousemove', (e) => { const t = e.target.dataset && e.target.dataset.tip; tip.style.display = t ? 'block' : 'none'; if (t) { tip.textContent = t; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; } });
@@ -2096,9 +2181,16 @@
 
 
   // ── display settings sheet ──
-  const sheetScrim = $('#sheetScrim'), palBtn = $('#vPalBtn'), palPop = $('#vPalPop'), ratioBtn = $('#vRatioBtn'), ratioPop = $('#vRatioPop');
+  // flag artwork exported from the DS page "Country flag icons" (components id and gb): square, shown round
+  const FLAGS = {
+    id: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V51.8555H0V0Z" fill="#E70011"/><path d="M0 50H100V100H0V50Z" fill="#fff"/></svg>',
+    en: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100V100H0V0Z" fill="#012169"/><path d="M100 0V12.5L62.8906 50L100 86.5234V100H86.9141L49.6094 63.2812L13.2812 100H0V86.7188L36.3281 50.1953L0 14.4531V0H12.1094L49.6094 36.7188L85.9375 0H100Z" fill="#fff"/><path d="M35.9375 63.2812L38.0859 69.9219L8.20312 100H0V99.4141L35.9375 63.2812ZM60.1562 60.9375L70.7031 62.5L100 91.2109V100L60.1562 60.9375ZM100 0L62.5 38.2812L61.7188 29.6875L91.0156 0H100ZM0 0.195312L37.6953 37.1094L26.1719 35.5469L0 9.57031V0.195312Z" fill="#C8102E"/><path d="M34.375 0V100H65.625V0H34.375ZM0 34.375V65.625H100V34.375H0Z" fill="#fff"/><path d="M0 40.625V59.375H100V40.625H0ZM40.625 0V100H59.375V0H40.625Z" fill="#C8102E"/></svg>'
+  };
+  const LANGS = { id: 'Bahasa Indonesia', en: 'English' };
+  const sheetScrim = $('#sheetScrim'), langBtn = $('#vLangBtn'), langPop = $('#vLangPop'), palBtn = $('#vPalBtn'), palPop = $('#vPalPop'), ratioBtn = $('#vRatioBtn'), ratioPop = $('#vRatioPop');
   let sheetReturn = null, sheetTab = 'taxa', sheetBtn = null, sv = view;
-  const redrawSheetChart = () => ({ taxa: drawTaxa, rare: drawRare, alpha: drawAlpha, pcoa: drawPcoa, perm: drawPerm, upgma: drawUpgma })[sheetTab]();
+  const CHART_DRAW = { taxa: drawTaxa, rare: drawRare, alpha: drawAlpha, pcoa: drawPcoa, perm: drawPerm, upgma: drawUpgma };
+  const redrawSheetChart = () => CHART_DRAW[sheetTab]();
   const ratioLabel = () => (sv.ratio === 'custom' ? `Custom: ${sv.w} x ${sv.h}` : sv.ratio);
   function syncSlider(id, v, fmt, bub) {
     const inp = $('#v' + id), frac = (v - inp.min) / (inp.max - inp.min);
@@ -2111,15 +2203,17 @@
     [['Bw', 'barw', (v) => `${v}%`, (v) => `${v}`], ['Gap', 'gap', (v) => `${v}px`, (v) => `${v}px`]].forEach(([id, k, fmt, bub]) => syncSlider(id, sv[k], fmt, bub));
     palBtn.querySelector('.sel-val').textContent = palOf(sv.palette).name; $('#vPalSw').innerHTML = swatch(sv.palette).replace(/^<span[^>]*>|<\/span>$/g, '');
     ratioBtn.querySelector('.sel-val').textContent = ratioLabel();
+    $('#vLangFlag').innerHTML = FLAGS[sv.lang]; langBtn.querySelector('.sel-val').textContent = LANGS[sv.lang];
     palPop.innerHTML = PALS.map((pl) => `<button class="pal-opt" type="button" role="option" data-pal="${pl.key}" aria-selected="${pl.key === sv.palette}" aria-checked="${pl.key === sv.palette}"><span class="pal-in"><span class="rd"></span>${esc(pl.name)}${swatch(pl.key)}</span></button>`).join('');
     const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>';
+    langPop.innerHTML = Object.keys(LANGS).map((k) => `<button class="ratio-opt" type="button" role="option" data-lang="${k}" aria-selected="${k === sv.lang}" aria-checked="${k === sv.lang}"><span class="lang-in"><span class="flag">${FLAGS[k]}</span>${LANGS[k]}</span>${CHECK_SVG}</button>`).join('');
     ratioPop.innerHTML = RATIOS.map((r) => `<button class="ratio-opt" type="button" role="option" data-ratio="${r}" aria-selected="${r === sv.ratio}" aria-checked="${r === sv.ratio}">${r}${CHECK_SVG}</button>`).join('')
       + `<button class="ratio-custom" type="button" role="option" data-ratio="custom" aria-selected="${sv.ratio === 'custom'}" aria-checked="${sv.ratio === 'custom'}" aria-expanded="${sv.ratio === 'custom'}"><span>${esc(`Custom: ${sv.w} x ${sv.h}`)}</span><img src="assets/ic-chev-down.svg" alt="" style="${sv.ratio === 'custom' ? 'transform:rotate(180deg)' : ''}"></button>`
       + (sv.ratio === 'custom' ? `<div class="dims-card" id="vDims"><div class="dims-row"><label for="vW">Width</label><input id="vW" type="number" min="200" max="4000" step="10" inputmode="numeric" value="${sv.w}"></div><div class="dims-row"><label for="vH">Height</label><input id="vH" type="number" min="200" max="4000" step="10" inputmode="numeric" value="${sv.h}"></div></div>` : '');
   }
   const bwBtn = $('#vBwBtn'), bwPop = $('#vBwPop'), gapBtn = $('#vGapBtn'), gapPop = $('#vGapPop');
   const rangeBtn = { xr: $('#vXrBtn'), yr: $('#vYrBtn') }, rangePop = { xr: $('#vXrPop'), yr: $('#vYrPop') };
-  const SHEET_POPS = [[palBtn, palPop], [ratioBtn, ratioPop], [bwBtn, bwPop], [gapBtn, gapPop], [rangeBtn.xr, rangePop.xr], [rangeBtn.yr, rangePop.yr]];
+  const SHEET_POPS = [[langBtn, langPop], [palBtn, palPop], [ratioBtn, ratioPop], [bwBtn, bwPop], [gapBtn, gapPop], [rangeBtn.xr, rangePop.xr], [rangeBtn.yr, rangePop.yr]];
   const rangeText = (r) => (r ? `Custom: ${r.min} – ${r.max}` : 'Auto');
   function renderRange(k) {
     const r = sv[k], pop = rangePop[k], axis = k === 'xr' ? 0 : 1, id = k === 'xr' ? 'vXr' : 'vYr';
@@ -2174,6 +2268,7 @@
   [['vOrient', 'orient'], ['vDom', 'dom'], ['vLegend', 'legend']].forEach(([id, k]) => $('#' + id).addEventListener('change', () => { sv[k] = $('#' + id).value; redrawSheetChart(); }));
   SHEET_POPS.forEach(([b, pp]) => b.addEventListener('click', (e) => { e.stopPropagation(); toggleSheetPop(b, pp); }));
   [['Bw', 'barw', (v) => `${v}%`, (v) => `${v}`], ['Gap', 'gap', (v) => `${v}px`, (v) => `${v}px`]].forEach(([id, k, fmt, bub]) => $('#v' + id).addEventListener('input', () => { sv[k] = +$('#v' + id).value; syncSlider(id, sv[k], fmt, bub); redrawSheetChart(); }));
+  langPop.addEventListener('click', (e) => { const o = e.target.closest('[data-lang]'); if (!o) return; sv.lang = o.dataset.lang; renderView(); closeSheetPops(); langBtn.focus(); redrawSheetChart(); });
   palPop.addEventListener('click', (e) => { const o = e.target.closest('[data-pal]'); if (!o) return; sv.palette = o.dataset.pal; renderView(); closeSheetPops(); palBtn.focus(); redrawSheetChart(); });
   ratioPop.addEventListener('click', (e) => {
     const o = e.target.closest('[data-ratio]'); if (!o) return;

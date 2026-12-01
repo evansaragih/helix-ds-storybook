@@ -20,6 +20,16 @@ Static, contextual explainer box that stays part of the page content (doesn't au
 - `Type`
 - `Content`
 - `Size`
+- `Trailing Position` (`Right` default | `Bottom`) — added 2026-11-11, 60 variants total
+
+## Trailing Position (since 2026-11-11)
+
+All 60 variants share one structure (since 2026-11-23, follows DS node 9020:39274): `Content` > `Row 1` (horizontal, gap 8, align MIN) > [`Icon Tile`, `Text` column (vertical, gap 4 bound, FILL)]. `Text` holds Label and/or Supporting Text (by `Content` variant) and, for `Bottom`, `Trailing Content` last. No `Icon Indent Spacer`, no `Row 2`, no padding/spacing frames: do not add any back. `Right`: root horizontal [Content, Trailing Content]. `Bottom`: root vertical (gap 12, same bound padding) holding only Content.
+- Built by cloning the 30 variants. Clone drops the `componentPropertyReferences` (visible/characters) on every child: re-bound by mirroring the Right twin's refs by node name (Icon Tile + Icon Indent Spacer → `Icon`, Label → `Label`, Supporting Text → `Supporting Text`, Trailing Content → `Trailing`). Bound variables survive the clone. Verified 30/30.
+- When adding another variant by clone: re-bind refs, and set `Content` `layoutSizingVertical=HUG` (cloned FILL collapses the text in a vertical root).
+- Bottom action sits in the `Text` column, directly under Label/Description. Our Action Bar is still the Secondary/Outline sm button (66x36); the reference uses a smaller 42x20 link-style one.
+- Moving nodes inside a component keeps their property refs; only `clone()` drops them. Icon off => text column fills left (no spacer to hide).
+- Landing Page file instances need the library published before `Trailing Position` appears on them.
 
 ## Trailing uses Action Bar (since 2026-10-19)
 
