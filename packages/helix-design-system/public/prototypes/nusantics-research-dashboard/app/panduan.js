@@ -71,7 +71,8 @@
     var tag=it.tag?'<span class="gd-tag'+(it.tagTone?' gd-tag--'+it.tagTone:'')+'">'+esc(it.tag)+'</span>':'';
     return '<div class="gd-item"><span class="gd-item__t">'+ico(it.icon||'file')+'</span><div class="gd-item__tx"><div class="gd-item__r"><b>'+esc(it.title)+'</b>'+tag+'</div><p>'+esc(it.desc)+'</p></div></div>';
   }
-  function card(title,body,cls){return '<section class="gd-card'+(cls?' '+cls:'')+'"><h3 class="gd-card__h">'+esc(title)+'</h3>'+body+'</section>'}
+  function slug(x){return String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function card(title,body,cls,anchor){return '<section class="gd-card'+(cls?' '+cls:'')+'"'+(anchor?' id="'+slug(title)+'"':'')+'><h3 class="gd-card__h">'+esc(title)+'</h3>'+body+'</section>'}
   function table(sec){
     var head='<div class="gd-tr gd-tr--h"><span>'+esc(sec.cols[0])+'</span>'+sec.cols.slice(1).map(function(c){return '<span class="gd-c">'+esc(c)+'</span>'}).join('')+'</div>';
     var rows=sec.rows.map(function(r){return '<div class="gd-tr"><span>'+esc(r[0])+'</span>'+[1,2,3].map(function(i){return '<span class="gd-c" role="img" aria-label="'+(r[i]?'Bisa':'Tidak bisa')+'">'+ico(r[i]?'tick':'cross',r[i]?'is-y':'is-n')+'</span>'}).join('')+'</div>'}).join('');
@@ -93,7 +94,7 @@
     if(sec.type==='faq') return faq(sec,'q'+s.id+'-'+i);
     if(sec.type==='block'){
       var body='<div class="gd-card__b gd-card__b--white">'+(sec.paras||[]).map(function(p){return '<p class="gd-p">'+esc(p)+'</p>'}).join('')+(sec.items.length?'<div class="gd-items">'+sec.items.map(itemCard).join('')+'</div>':'')+'</div>';
-      return card(sec.title,body,'gd-card--flat');
+      return card(sec.title,body,'gd-card--flat',true);
     }
     return card(sec.title,'<div class="gd-card__b"><div class="gd-items">'+sec.items.map(itemCard).join('')+'</div></div>');
   }
@@ -113,6 +114,7 @@
     host.innerHTML='<div class="gd-wrap">'+nav()+main()+'</div>';
     var m=$('#gdMain'); if(opt.enter&&m){m.classList.add('is-enter')}
     var act=opt.focus; if(act){var el=$(act); if(el) el.focus();}
+    if(!render.hashDone){render.hashDone=true; var tg=location.hash&&document.getElementById(location.hash.slice(1)); if(tg) tg.scrollIntoView({block:'start'});}
     document.title='Nusantics – Panduan: '+DATA[state.step-1].short;
     try{var u=new URL(location.href); u.searchParams.set('step',state.step); history.replaceState(null,'',u)}catch(e){}
   }

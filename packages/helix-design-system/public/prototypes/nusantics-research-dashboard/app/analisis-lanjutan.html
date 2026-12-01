@@ -184,6 +184,13 @@
   .ic-btn { position: relative; width: 36px; height: 36px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; color: var(--text-2); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
   .ic-btn:hover { background: var(--brand-subtle); color: var(--brand); }
   .ic-btn.on { background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); }
+  /* Guide shortcut — floating icon button, bottom-right of each chart panel (Figma "Panduan Sticky") */
+  .guide-fab { position: absolute; right: 28px; bottom: 28px; z-index: 12; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #9f9f9f; display: grid; place-items: center; text-decoration: none; box-shadow: 0 4px 8px rgba(89,89,90,.15), 0 2px 4px rgba(89,89,90,.15); transition: color .15s, background .15s, border-color .15s; }
+  .guide-fab svg { width: 20px; height: 20px; fill: currentColor; }
+  .guide-fab:hover, .guide-fab:focus-visible { background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); }
+  .guide-fab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .guide-fab .gf-tip { position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 8px 12px; border-radius: 8px; background: var(--surface); color: #49494a; font-size: 13px; line-height: 20px; white-space: nowrap; box-shadow: var(--shadow-pop), 0 0 0 .5px var(--border); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s; }
+  .guide-fab:hover .gf-tip, .guide-fab:focus-visible .gf-tip { opacity: 1; visibility: visible; }
   .chart-body { flex: 1; min-height: 0; background: var(--surface); border-radius: 10px; overflow: auto; position: relative; }
 
   /* filter chips row */
@@ -2576,6 +2583,15 @@
   dlgSearch.addEventListener('input', paintDlgRows);
   function closeDlg() { scrim.classList.remove('show'); }
   document.querySelectorAll('.js-info').forEach((b) => b.addEventListener('click', openDlg));
+  /* Guide shortcut: one per tab, opens that tab's section of Panduan (step 7 "Hasil & Visualisasi") in a new tab so the run stays open */
+  const GUIDE = { rare: '', taxa: '#taxa-bar-plot', alpha: '#alpha-diversity', pcoa: '', perm: '', upgma: '' };
+  Object.entries(GUIDE).forEach(([id, hash]) => {
+    const col = document.querySelector('#panel-' + id + ' .chart-col'); if (!col) return;
+    const a = document.createElement('a');
+    a.className = 'guide-fab'; a.href = 'panduan.html?step=7' + hash; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Panduan');
+    a.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg><span class="gf-tip" role="tooltip">Panduan</span>';
+    col.appendChild(a);
+  });
   document.querySelectorAll('.js-full').forEach((b) => b.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : b.closest('.chart-col').requestFullscreen?.())));
   $('#dlgClose').addEventListener('click', closeDlg);
   scrim.addEventListener('click', (e) => { if (e.target === scrim) closeDlg(); });
