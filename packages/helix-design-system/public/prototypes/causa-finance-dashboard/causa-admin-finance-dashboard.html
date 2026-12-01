@@ -430,11 +430,11 @@
     }
 
     const st = isYear ? null : FD.PERIOD_STATUS[FD.periodOf(state.period).status];
-    // Figma: a year is a Neutral Badge with no status dot (a month keeps its status colour + dot)
+    // Figma: the period status is a Badge md, Subtle, no dot (Neutral for a year, Info / Warning / Success for a month)
     $('periodChip').className = isYear ? 'chip badge-neutral' : 'chip ' + st.cls;
     $('periodChip').innerHTML = isYear
       ? FD.scopeLabel(state.year) + ' \u00b7 ' + num(periodIds().length) + ' periode'
-      : '<span class="dot"></span>' + st.label;
+      : st.label;
 
   }
 
