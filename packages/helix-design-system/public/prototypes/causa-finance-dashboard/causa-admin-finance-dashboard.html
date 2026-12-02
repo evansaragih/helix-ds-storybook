@@ -114,6 +114,8 @@
 <script src="finance-filter.js"></script>
 <script src="finance-catalog.js"></script>
 <script src="finance-data.js"></script>
+<script src="finance-lingo.js"></script>
+<script src="finance-profile.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1463,8 +1465,8 @@
     '<div class="body"><div class="d">Angka bersifat sintetis dan dihitung ulang dari <code>finance-data.js</code>. ' +
     'Komisi dan payable ditampilkan sebelum PPN; nilai bruto pelanggan = sebelum PPN &times; 1,11. ' +
     'Identitas rekonsiliasi <code>before_tax &minus; (komisi lab + komisi provider + margin Nusantics) = 0</code> ' +
-    'dijaga per transaksi, sehingga berlaku di setiap tingkat agregasi. Halaman <em>Komisi Reguler</em>, ' +
-    '<em>Komisi Voucher</em> dan <em>Payable</em> yang sudah ada tetap terpisah dari halaman ini.' +
+    'dijaga per transaksi, sehingga berlaku di setiap tingkat agregasi. Halaman <em data-lingo-skip>Komisi Reguler</em>, ' +
+    '<em data-lingo-skip>Komisi Voucher</em> dan <em data-lingo-skip>Payable</em> yang sudah ada tetap terpisah dari halaman ini.' +
     '</div></div></div></div>';
 
   function renderTables() {
