@@ -202,13 +202,16 @@ body {
   padding: 12px; border-radius: var(--radius-lg);
   background: var(--color-status-warning-bg);
 }
+/* Icon Tile xs / Circle / Warning: 26px, 14px glyph, Surface/Warning-Bold fill (= primitive yellow-50,
+   no semantic token in theme.css yet), 1px inner white highlight. Label = Text/Subtle, description = Text/Subtler. */
 .callout > svg {
-  width: 22px; height: 22px; padding: 4px; flex-shrink: 0; border-radius: 9999px;
-  background: var(--color-text-warning); color: var(--color-text-on-primary);
+  width: 26px; height: 26px; padding: 6px; flex-shrink: 0; border-radius: 9999px;
+  background: var(--primitive-yellow-50); color: var(--color-text-on-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .callout .body { flex: 1; min-width: 0; }
-.callout .t { font-weight: var(--font-weight-medium); color: var(--color-text-primary); line-height: 22px; }
-.callout .d { color: var(--color-text-secondary); line-height: var(--line-height-13); margin-top: 2px; }
+.callout .t { font-weight: var(--font-weight-medium); color: var(--color-text-secondary); line-height: 19.2px; }
+.callout .d { color: var(--color-text-tertiary); line-height: 19.2px; margin-top: 4px; }
 .callout a { color: var(--color-text-primary); font-weight: var(--font-weight-medium); text-decoration: underline; white-space: nowrap; }
 .callout .t + .d { margin-left: 0; }
 .callout.info { background: var(--color-container-tertiary); }

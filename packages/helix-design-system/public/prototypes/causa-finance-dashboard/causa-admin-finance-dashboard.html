@@ -691,7 +691,7 @@
     const val = sumField(rows, 'beforeTax');
     const fee = sumField(rows, 'platformFee');
     const all = summary().beforeTax;
-    return '<div class="callout info">' + ICON.info + '<div class="body"><div class="d">Termasuk <strong>' + num(tes) + ' tes lab sendiri</strong> (' +
+    return '<div class="callout info">' + FIcons.infoCircle + '<div class="body"><div class="d">Termasuk <strong>' + num(tes) + ' tes lab sendiri</strong> (' +
       pct(all ? val / all * 100 : 0) + ' dari nilai transaksi), yang bukan pembagian tiga pihak: ' +
       'komisi lab di sana dibayarkan ke lab milik organisasi itu sendiri, dan margin Nusantics ' +
       'hanya platform fee ' + rp(fee) + '.</div></div></div>';
@@ -1461,7 +1461,7 @@
       '</div>';
   }
 
-  const FOOTNOTE = '<div class="tbl-callout tbl-callout-foot"><div class="callout">' + ICON.info +
+  const FOOTNOTE = '<div class="tbl-callout tbl-callout-foot"><div class="callout">' + FIcons.infoCircle +
     '<div class="body"><div class="d">Angka bersifat sintetis dan dihitung ulang dari <code>finance-data.js</code>. ' +
     'Komisi dan payable ditampilkan sebelum PPN; nilai bruto pelanggan = sebelum PPN &times; 1,11. ' +
     'Identitas rekonsiliasi <code>before_tax &minus; (komisi lab + komisi provider + margin Nusantics) = 0</code> ' +
