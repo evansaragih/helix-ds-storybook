@@ -726,7 +726,7 @@
         // Figma: the Toolbar Filter belongs to the Section Header, above the callout.
         '<div class="tbl-chips">' + FToolbar.markup('tx', { fields: tbFields(), sortFields: tbSortFields(), filters: tb.filters, sorts: tb.sorts }) + '</div>' +
         (byOrder() || !tracksSettlement ? ''
-          : '<div class="tbl-callout"><div class="callout">' + ICON.info +
+          : '<div class="tbl-callout"><div class="callout">' + FIcons.infoCircle +
             '<div class="body"><div class="t">Tampilan per tes</div>' +
             '<div class="d">Satu baris di sini adalah satu tes, tetapi settlement selalu menandai ' +
             '<strong>order secara utuh</strong>. Tandai Settlement tetap bisa dijalankan dari ' +
@@ -742,7 +742,7 @@
           '<tbody>' + (body || '<tr><td colspan="' + COLS.length + '" class="empty">No results.</td></tr>') + '</tbody>' +
         '</table></div>' +
         pager() +
-        '<div class="tbl-callout tbl-callout-foot"><div class="callout">' + ICON.info +
+        '<div class="tbl-callout tbl-callout-foot"><div class="callout">' + FIcons.infoCircle +
           '<div class="body"><div class="d">Satu baris = satu order. Angka sintetis, dihitung dari ' +
           '<code>finance-data.js</code>; margin Nusantics dihitung sebagai sisa ' +
           '(<code>before_tax &minus; komisi lab &minus; komisi provider</code>) sehingga setiap baris ' +
