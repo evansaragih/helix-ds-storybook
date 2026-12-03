@@ -1331,32 +1331,33 @@ td.cbcell, th.cbcell { padding-right: 0; width: 44px; }
 @media (prefers-reduced-motion: reduce) { .dt-infotip, .dt-info { transition: none; } }
 
 /* ══════════ Profile menu (Figma: Menu Profil, Dropdown Menu · Avatar group) ══════════
-   Opens under the navbar profile button, right-aligned. Header card, then a list
-   card: caption, the two lingo options (Active = brand fill + check), divider, links. */
+   Opens under the navbar profile button, right-aligned. One card in the panel:
+   user header, divider, caption, the two lingo options (Active = brand fill + check),
+   divider, links. All rows 8px apart (Figma Body Item List). */
 .pfm { position: relative; display: inline-flex; }
 .pfm-panel {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 318px; max-width: calc(100vw - 24px); padding: 4px;
-  display: flex; flex-direction: column; gap: 4px;
+  display: flex; flex-direction: column;
   background: var(--color-container-secondary); border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--color-stroke-subtle), 0 1px 3px rgba(89, 89, 90, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
   opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.97); transform-origin: top right;
   transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility 0s linear var(--t-fast);
 }
 .pfm.open > .pfm-panel { opacity: 1; visibility: visible; transform: none; transition: opacity var(--t-base) var(--ease-in), transform var(--t-base) var(--ease-in), visibility 0s; }
-.pfm-head, .pfm-body { background: var(--color-container-primary); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--color-stroke-subtle); }
-.pfm-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.pfm-body { background: var(--color-container-primary); border-radius: 8px; box-shadow: inset 0 0 0 1px var(--color-stroke-subtle); }
+.pfm-head { display: flex; align-items: center; gap: 12px; }
 .pfm-avatar {
-  width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%;
   background: var(--color-brand-primary); color: var(--color-text-on-primary);
   font-size: var(--text-body-large); line-height: 1; font-weight: var(--font-weight-medium);
 }
 .pfm-who { display: flex; flex-direction: column; min-width: 0; }
 .pfm-name { color: var(--color-text-primary); font-weight: var(--font-weight-medium); font-size: var(--text-body-small); line-height: var(--line-height-13); }
 .pfm-role { color: var(--color-text-tertiary); font-size: var(--text-body-small); line-height: var(--line-height-13); }
-.pfm-body { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
-.pfm-group { display: flex; flex-direction: column; gap: 4px; }
-.pfm-cap { padding: 4px 12px; color: var(--color-text-tertiary); font-weight: var(--font-weight-medium); font-size: var(--text-body-small); line-height: var(--line-height-13); }
-.pfm-div { height: 1px; margin: 4px 0; background: var(--color-stroke-subtle); }
+.pfm-body { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.pfm-group { display: flex; flex-direction: column; gap: 8px; }
+.pfm-cap { display: flex; align-items: center; min-height: 28px; padding: 4px 4px 4px 12px; color: var(--color-text-tertiary); font-weight: var(--font-weight-medium); font-size: var(--text-body-small); line-height: var(--line-height-13); }
+.pfm-div { height: 1px; background: var(--color-stroke-subtle); }
 .pfm-item {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 8px 12px; border: 0; border-radius: var(--radius-md);
   background: none; cursor: pointer; text-align: left; color: var(--color-text-primary);
