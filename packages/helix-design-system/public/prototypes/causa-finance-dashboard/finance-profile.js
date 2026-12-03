@@ -1,5 +1,5 @@
 /* FProfile - profile dropdown under the navbar profile button (Figma: Menu Profil).
- * Header (avatar, name, role) / "Istilah di Finance Hub" with Finance and
+ * Header (avatar, name, role) / "Terminologi Tampilan" with Finance and
  * Management / Profile & Akun / Keluar. The lingo choice goes through FLingo.
  */
 (function () {
@@ -39,10 +39,10 @@
       '<span class="pfm-who"><span class="pfm-name">' + name + '</span><span class="pfm-role">Tim Finance</span></span>');
 
     var body = el('div', 'pfm-body');
-    body.appendChild(el('div', 'pfm-cap', 'Istilah di Finance Hub'));
+    body.appendChild(el('div', 'pfm-cap', 'Terminologi Tampilan'));
     var group = el('div', 'pfm-group');
     group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Istilah di Finance Hub');
+    group.setAttribute('aria-label', 'Terminologi Tampilan');
     [['fin', 'Finance'], ['mgt', 'Management']].forEach(function (o) {
       var b = el('button', 'pfm-item pfm-opt', '<span>' + o[1] + '</span>' + ICON.check);
       b.type = 'button';
