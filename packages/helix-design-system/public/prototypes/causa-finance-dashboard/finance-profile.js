@@ -1,6 +1,6 @@
 /* FProfile - profile dropdown under the navbar profile button (Figma: Menu Profil).
- * Header (avatar, name, role) / "Terminologi Tampilan" with Finance and
- * Management / Profile & Akun / Keluar. The lingo choice goes through FLingo.
+ * One card: header (avatar, name, role) / divider / "Terminologi Tampilan" with
+ * Finance and Management / divider / Profile & Akun / Keluar. The lingo choice goes through FLingo.
  */
 (function () {
   'use strict';
@@ -39,6 +39,8 @@
       '<span class="pfm-who"><span class="pfm-name">' + name + '</span><span class="pfm-role">Tim Finance</span></span>');
 
     var body = el('div', 'pfm-body');
+    body.appendChild(head);
+    body.appendChild(el('div', 'pfm-div'));
     body.appendChild(el('div', 'pfm-cap', 'Terminologi Tampilan'));
     var group = el('div', 'pfm-group');
     group.setAttribute('role', 'group');
@@ -59,7 +61,6 @@
     body.appendChild(prof);
     body.appendChild(out);
 
-    panel.appendChild(head);
     panel.appendChild(body);
     wrap.appendChild(panel);
 
