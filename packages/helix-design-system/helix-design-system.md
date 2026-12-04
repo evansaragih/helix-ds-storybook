@@ -10,8 +10,6 @@ description: >
   UX work — brand constraints and multi-brand token architecture make it essential even for
   simple requests.
 source: https://github.com/evansaragih/helix-design-system
-figma: https://www.figma.com/design/GWzBKGr6512AeMOapwgQhj/Nusantics-Design-System
-figma-library-key: lk-e3c3dcf508b950cab72ec5aa32e305f72bc08efc54a83d7a9b4637473942570e1eaaeba401d53cc889f6f45f4ad1fc5b46ce2ec1a566d65de2449f672f0225e0
 ---
 
 # Helix Design System Skill
