@@ -185,10 +185,10 @@
   .ic-btn:hover { background: var(--brand-subtle); color: var(--brand); }
   .ic-btn.on { background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); }
   /* Guide shortcut — floating icon button, bottom-right of each chart panel (Figma "Panduan Sticky") */
-  .guide-fab { position: absolute; right: 28px; bottom: 28px; z-index: 12; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #9f9f9f; display: grid; place-items: center; text-decoration: none; box-shadow: 0 4px 8px rgba(89,89,90,.15), 0 2px 4px rgba(89,89,90,.15); transition: color .15s, background .15s, border-color .15s; }
+  .guide-fab { position: absolute; right: 28px; bottom: 28px; z-index: 12; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #9f9f9f; display: grid; place-items: center; text-decoration: none; box-shadow: 0 4px 8px rgba(89,89,90,.15), 0 2px 4px rgba(89,89,90,.15); transition: background .15s, box-shadow .15s; }
   .guide-fab svg { width: 20px; height: 20px; fill: currentColor; }
-  .guide-fab:hover, .guide-fab:focus-visible { background: var(--brand-subtle); color: var(--brand); border-color: var(--brand-border); }
-  .guide-fab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .guide-fab:hover { background: var(--surface-hover); }   /* DS Icon Button Secondary/Solid: hover = Colors/Surface/Hover, icon + stroke unchanged */
+  .guide-fab:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(89,89,90,.15); }   /* DS focus ring */
   .guide-fab .gf-tip { position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 8px 12px; border-radius: 8px; background: var(--surface); color: #49494a; font-size: 13px; line-height: 20px; white-space: nowrap; box-shadow: var(--shadow-pop), 0 0 0 .5px var(--border); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s; }
   .guide-fab:hover .gf-tip, .guide-fab:focus-visible .gf-tip { opacity: 1; visibility: visible; }
   .chart-body { flex: 1; min-height: 0; background: var(--surface); border-radius: 10px; overflow: auto; position: relative; }
